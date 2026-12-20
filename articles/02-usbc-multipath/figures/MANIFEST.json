@@ -6,21 +6,21 @@
     {
       "figure_id": "fig1_usbc_progression_and_asymmetry",
       "file": "fig1_usbc_progression_and_asymmetry.svg",
-      "sha256": "640c6123dd92aea272d18886057bfd66c30f7b7b9aa29513a20197ed5791663f",
-      "bytes": 146392,
+      "sha256": "42a1cb8d895cb08ec2895a7366274ddfb4ca27bb5156d91cca328eac86bf8140",
+      "bytes": 146162,
       "provenance_type": "published_markdown_table_physical_lab",
       "sources": [
-        "mcboyle/boylenet-usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
+        "Boylenet-Labs/usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
       ]
     },
     {
       "figure_id": "fig1_usbc_progression_and_asymmetry",
       "file": "fig1_usbc_progression_and_asymmetry.png",
-      "sha256": "928ec9c2c618c985eea60b132d5c8610a47997d373facaba8bed0e3dfab6be88",
-      "bytes": 219804,
+      "sha256": "9a7b775de7c04f3bdc50ccede332ae1fb8974faebfc7b80456a7140302cc2994",
+      "bytes": 219760,
       "provenance_type": "published_markdown_table_physical_lab",
       "sources": [
-        "mcboyle/boylenet-usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
+        "Boylenet-Labs/usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
       ]
     },
     {
@@ -48,8 +48,8 @@
     {
       "figure_id": "fig3_netns_inverted_and_3path_modes",
       "file": "fig3_netns_inverted_and_3path_modes.svg",
-      "sha256": "182f9d7bb9770e18c8dad507324d90e5be90ebecbcf47793f0b8c073e38f9c24",
-      "bytes": 136715,
+      "sha256": "da0afd1ec898df630992408321c8f429857be72059d5b81d04807de4d8974715",
+      "bytes": 136479,
       "provenance_type": "frozen_json_receipts_synthetic_netns",
       "sources": [
         "receipts/netns_inverted_and_4modes_receipt.json"
@@ -58,8 +58,8 @@
     {
       "figure_id": "fig3_netns_inverted_and_3path_modes",
       "file": "fig3_netns_inverted_and_3path_modes.png",
-      "sha256": "f261712737cb3db4c2dfddcc74929f8076560a61b38c2d74e8629031a5257b42",
-      "bytes": 154311,
+      "sha256": "5368ae38e95a3c2b37143d2d9f27895536e1e081ec5026b36dea7beb8af4530e",
+      "bytes": 154379,
       "provenance_type": "frozen_json_receipts_synthetic_netns",
       "sources": [
         "receipts/netns_inverted_and_4modes_receipt.json"

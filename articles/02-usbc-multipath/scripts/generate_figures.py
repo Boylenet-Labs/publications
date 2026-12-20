@@ -311,7 +311,7 @@ def build_fig1_usbc_progression() -> list[str]:
     fig.text(
         0.5,
         0.01,
-        f"Source: mcboyle/boylenet-usbc-net docs/benchmarks.md "
+        f"Source: Boylenet-Labs/usbc-net docs/benchmarks.md "
         f"(commit {USBC_NET_COMMIT[:12]}). "
         "Whiskers denote published ranges; n/r = not reported.",
         ha="center",
@@ -749,7 +749,7 @@ def build_fig3_netns_modes() -> list[str]:
         0.5,
         0.01,
         f"NOT PHYSICAL HARDWARE | Receipt: netns_inverted_and_4modes_receipt.json "
-        f"(sha256 {sha_netns}..., mcboyle/boylenet-multipath {MULTIPATH_COMMIT[:12]}). "
+        f"(sha256 {sha_netns}..., Boylenet-Labs/multipath {MULTIPATH_COMMIT[:12]}). "
         "v2_usbc_pref intentionally isolates Ethernet.",
         ha="center",
         fontsize=7.7,
@@ -775,7 +775,7 @@ def main() -> None:
             "fig1_usbc_progression_and_asymmetry",
             build_fig1_usbc_progression(),
             "published_markdown_table_physical_lab",
-            [f"mcboyle/boylenet-usbc-net@{USBC_NET_COMMIT}:docs/benchmarks.md"],
+            [f"Boylenet-Labs/usbc-net@{USBC_NET_COMMIT}:docs/benchmarks.md"],
         ),
         (
             "fig2_physical_mptcp_stall_and_recovery",

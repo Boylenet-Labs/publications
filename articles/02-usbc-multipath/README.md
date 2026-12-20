@@ -4,8 +4,8 @@ Reproducible companion bundle for **"4.4 Gbps Bidirectional Over a Debug Port: I
 
 - **Main paper:** [`ARTICLE.md`](ARTICLE.md)
 - **Pinned sources:**
-  - `mcboyle/boylenet-usbc-net` @ `b12ab0f7d6eb9852b3695fa8c1e6555a23572c42` (`GPL-2.0-only`, `crc32c_ring_bench.c` is `MIT`)
-  - `mcboyle/boylenet-multipath` @ `9191eb05ee91747ef1234a475f3efaf2a2afd009` (`GPL-2.0-only`)
+  - `Boylenet-Labs/usbc-net` @ `b12ab0f7d6eb9852b3695fa8c1e6555a23572c42` (`GPL-2.0-only`, `crc32c_ring_bench.c` is `MIT`)
+  - `Boylenet-Labs/multipath` @ `9191eb05ee91747ef1234a475f3efaf2a2afd009` (`GPL-2.0-only`)
 - **Immutable negative control:** [`receipts/physical_usbc_blest_active_active.json`](receipts/physical_usbc_blest_active_active.json) (`SHA-256: 852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388`)
 - **Figures:** [`figures/`](figures/) (SVG + PNG + `MANIFEST.json`, regenerated via `scripts/generate_figures.py`)
 - **Citation metadata:** [`CITATION.cff`](CITATION.cff), [`references.bib`](references.bib), [`.zenodo.json`](.zenodo.json)
