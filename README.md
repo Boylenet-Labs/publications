@@ -11,8 +11,8 @@ All three articles in this release include immutable `SHA256SUMS` manifests (`11
 | # | Article | Bundle Path | License | Pinned Source Provenance | Checksums & Tests |
 | --- | --- | --- | --- | --- | --- |
 | **01** | **Three Compute Engines, One Package: Concurrent CPU + Arc Vulkan + NPU 3720 Execution and Cross-Platform OpenVINO Numerical Bugs on Arrow Lake-S** | [`articles/01-arrow-lake-triad/`](articles/01-arrow-lake-triad/ARTICLE.md) | `Apache-2.0` | [`Boylenet-Labs/triad`](https://github.com/Boylenet-Labs/triad) @ `31c281e490c632c8ba0216be8ab9b6e07a77e59f` | `11/11` `SHA256SUMS`, `5` tests (`tests/test_article_01_consistency.py`) |
-| **02** | **4.4 Gbps Bidirectional Over a Debug Port: In-Kernel USB-C `xhci_dbc` Networking, Heterogeneous MPTCP Scheduling (4.322 Gbps Combined), and a `0.002 Gbps` Stall Investigation** | [`articles/02-usbc-multipath/`](articles/02-usbc-multipath/ARTICLE.md) | `GPL-2.0-only` | [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) @ `b12ab0f7d6eb9852b3695fa8c1e6555a23572c42` · [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) @ `9191eb05ee91747ef1234a475f3efaf2a2afd009` | `23/23` `SHA256SUMS`, `9` tests (`articles/02-usbc-multipath/tests/`) |
-| **03** | **Extracting Useful Computation from Legacy Turing (`sm_75`) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic 25GbE RoCEv2 Transport** | [`articles/03-turing-sm75/`](articles/03-turing-sm75/ARTICLE.md) | `Apache-2.0` | [`mcboyle/boylenet-turing`](https://github.com/mcboyle/boylenet-turing) @ `da38d6222c5765f6c509d1daa2ede67fd46c9c7e` | `20/20` `SHA256SUMS`, `8` tests (`articles/03-turing-sm75/tests/`) |
+| **02** | **4.4 Gbps Bidirectional Over a Debug Port: In-Kernel USB-C `xhci_dbc` Networking, Heterogeneous MPTCP Scheduling (4.322 Gbps Combined), and a `0.002 Gbps` Stall Investigation** | [`articles/02-usbc-multipath/`](articles/02-usbc-multipath/ARTICLE.md) | `GPL-2.0-only` | [`Boylenet-Labs/usbc-net`](https://github.com/Boylenet-Labs/usbc-net) @ `b12ab0f7d6eb9852b3695fa8c1e6555a23572c42` · [`Boylenet-Labs/multipath`](https://github.com/Boylenet-Labs/multipath) @ `9191eb05ee91747ef1234a475f3efaf2a2afd009` | `23/23` `SHA256SUMS`, `9` tests (`articles/02-usbc-multipath/tests/`) |
+| **03** | **Extracting Useful Computation from Legacy Turing (`sm_75`) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic 25GbE RoCEv2 Transport** | [`articles/03-turing-sm75/`](articles/03-turing-sm75/ARTICLE.md) | `Apache-2.0` | [`Boylenet-Labs/turing`](https://github.com/Boylenet-Labs/turing) @ `da38d6222c5765f6c509d1daa2ede67fd46c9c7e` | `20/20` `SHA256SUMS`, `8` tests (`articles/03-turing-sm75/tests/`) |
 
 ### Article Summaries
 
@@ -31,13 +31,13 @@ All three articles in this release include immutable `SHA256SUMS` manifests (`11
 | --- | --- | --- |
 | [`Boylenet-Labs/triad`](https://github.com/Boylenet-Labs/triad) | Live in `Boylenet-Labs` | Arrow Lake CPU + Arc Vulkan + NPU 3720 orchestrator & RAPL telemetry (Article 01 source) |
 | [`Boylenet-Labs/fabric`](https://github.com/Boylenet-Labs/fabric) | Live in `Boylenet-Labs` | Disaggregated KV-cache serving runtime (upcoming Fabric V2.1 paper pending live run) |
-| [`mcboyle/boylenet-turing`](https://github.com/mcboyle/boylenet-turing) | Live (org transfer to `Boylenet-Labs/turing` pending) | Turing `sm_75` kernels, receipts, and charts (Article 03 source) |
-| [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) | Live (org transfer to `Boylenet-Labs/usbc-net` pending) | Linux kernel USB-C `xhci_dbc` L3 networking drivers (Article 02 source) |
-| [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) | Live (org transfer to `Boylenet-Labs/multipath` pending) | `usbc_blest` MPTCP scheduler and verification harness (Article 02 source) |
-| [`mcboyle/boylenet-security-showcase`](https://github.com/mcboyle/boylenet-security-showcase) | Live (org transfer to `Boylenet-Labs/security-showcase` pending) | Security controls, supply-chain provenance gates, and `xhci_dbc` root-cause notes |
-| `Boylenet-Labs/atlas` | Planned (not yet published on GitHub) | Cross-repository systems index and architecture catalog |
-| `Boylenet-Labs/grid` | Planned (not yet published on GitHub) | Cluster scheduling and multi-node topology evaluation |
-| `Boylenet-Labs/bench` | Planned (not yet published on GitHub) | Shared receipt validator, drift checker, and OPSEC scanner (`boylenet-bench`) |
+| [`Boylenet-Labs/turing`](https://github.com/Boylenet-Labs/turing) | Live in `Boylenet-Labs` | Turing `sm_75` kernels, receipts, and charts (Article 03 source) |
+| [`Boylenet-Labs/usbc-net`](https://github.com/Boylenet-Labs/usbc-net) | Live in `Boylenet-Labs` | Linux kernel USB-C `xhci_dbc` L3 networking drivers (Article 02 source) |
+| [`Boylenet-Labs/multipath`](https://github.com/Boylenet-Labs/multipath) | Live in `Boylenet-Labs` | `usbc_blest` MPTCP scheduler and verification harness (Article 02 source) |
+| [`Boylenet-Labs/security-showcase`](https://github.com/Boylenet-Labs/security-showcase) | Live in `Boylenet-Labs` | Security controls, supply-chain provenance gates, and `xhci_dbc` root-cause notes |
+| [`Boylenet-Labs/atlas`](https://github.com/Boylenet-Labs/atlas) | Live in `Boylenet-Labs` | Hardware capability, topology, and virtualization-masking profiler (5-tier SHA-256 silicon fingerprinting) |
+| [`Boylenet-Labs/grid`](https://github.com/Boylenet-Labs/grid) | Live in `Boylenet-Labs` | Power-aware compute admission solver enforcing NEC 80% branch-circuit limits with fail-closed telemetry gates |
+| [`Boylenet-Labs/bench`](https://github.com/Boylenet-Labs/bench) | Live in `Boylenet-Labs` | Deterministic benchmark receipt validation, paired non-parametric statistics, OPSEC scanning, and Replay regression gating |
 
 ## Automated Verification
 
