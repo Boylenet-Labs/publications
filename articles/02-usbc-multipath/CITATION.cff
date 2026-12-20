@@ -46,7 +46,7 @@ references:
         given-names: Matthew
         email: 132790785+mcboyle@users.noreply.github.com
         affiliation: "Boylenet Labs"
-    repository-code: "https://github.com/mcboyle/boylenet-usbc-net"
+    repository-code: "https://github.com/Boylenet-Labs/usbc-net"
     commit: "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
     license: GPL-2.0-only
   - type: software
@@ -56,6 +56,6 @@ references:
         given-names: Matthew
         email: 132790785+mcboyle@users.noreply.github.com
         affiliation: "Boylenet Labs"
-    repository-code: "https://github.com/mcboyle/boylenet-multipath"
+    repository-code: "https://github.com/Boylenet-Labs/multipath"
     commit: "9191eb05ee91747ef1234a475f3efaf2a2afd009"
     license: GPL-2.0-only

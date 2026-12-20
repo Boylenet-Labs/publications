@@ -12,7 +12,7 @@
       "affiliation": "Boylenet Labs"
     }
   ],
-  "description": "Reproducible companion bundle for the Boylenet Labs engineering article studying legacy NVIDIA Turing (sm_75) silicon acceleration on Tesla T4 and GeForce RTX 2080 Ti, pinned to mcboyle/boylenet-turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e (52 JSON receipts + 1 PCIe offload text receipt, 9 SHA-256-verified PNG figures). Includes ARTICLE.md, figures/MANIFEST.json, receipts/MANIFEST.json, BibTeX/CFF citation metadata, SHA256SUMS, and automated receipt-consistency pytest checks. Explicitly separates synthetic KV-slab RoCEv2 transport from end-to-end serving and RAPL counters from rated TDP watts, preserving all skip and failure labels verbatim.",
+  "description": "Reproducible companion bundle for the Boylenet Labs engineering article studying legacy NVIDIA Turing (sm_75) silicon acceleration on Tesla T4 and GeForce RTX 2080 Ti, pinned to Boylenet-Labs/turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e (52 JSON receipts + 1 PCIe offload text receipt, 9 SHA-256-verified PNG figures). Includes ARTICLE.md, figures/MANIFEST.json, receipts/MANIFEST.json, BibTeX/CFF citation metadata, SHA256SUMS, and automated receipt-consistency pytest checks. Explicitly separates synthetic KV-slab RoCEv2 transport from end-to-end serving and RAPL counters from rated TDP watts, preserving all skip and failure labels verbatim.",
   "keywords": [
     "NVIDIA Turing",
     "sm_75",
@@ -29,7 +29,7 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/mcboyle/boylenet-turing",
+      "identifier": "https://github.com/Boylenet-Labs/turing",
       "relation": "isSupplementTo",
       "scheme": "url",
       "resource_type": "software"
@@ -65,5 +65,5 @@
       "resource_type": "software"
     }
   ],
-  "notes": "Version 1.0.0 metadata staged locally prior to release tagging and Zenodo archiving. Authoritative receipts remain pinned to mcboyle/boylenet-turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e. RoCEv2 49.705 Gbps peak / 49.667 Gbps median values measure synthetic KV slabs, distinct from end-to-end serving. Arrow Lake power figures use Intel RAPL pkg/psys MSRs (not AC wall-meter watts), kept separate from Turing rated TDP."
+  "notes": "Version 1.0.0 metadata staged locally prior to release tagging and Zenodo archiving. Authoritative receipts remain pinned to Boylenet-Labs/turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e. RoCEv2 49.705 Gbps peak / 49.667 Gbps median values measure synthetic KV slabs, distinct from end-to-end serving. Arrow Lake power figures use Intel RAPL pkg/psys MSRs (not AC wall-meter watts), kept separate from Turing rated TDP."
 }

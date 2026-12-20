@@ -11,9 +11,9 @@ authors:
 date-released: "2026-12-20"
 version: "1.0.0"
 license: Apache-2.0
-repository-code: "https://github.com/mcboyle/boylenet-turing"
-url: "https://github.com/mcboyle/boylenet-turing"
-abstract: "An empirical systems engineering study grounded in 52 strict RFC 8259 JSON receipts and 1 PCIe offload text receipt from mcboyle/boylenet-turing (da38d6222c5765f6c509d1daa2ede67fd46c9c7e). Covers Turing sm_75 hardware ceilings, three-way FlashAttention-Turing attribution on Tesla T4 and GeForce RTX 2080 Ti, 72-shape ExLlamaV3 hgemm_f16acc crossover boundaries, Humming INT4/INT8/FP16 precision ladder and cubin-patch regression, a static Amdahl roofline NO-GO proof for SageAttention INT8, a 4-engine real serving matrix, inline-PTX qsa_sm75_tc, synthetic 25GbE RoCEv2 KV-slab transport, KV-codec ΔPPL trade-offs, and companion Arrow Lake CPU-vs-Vulkan RAPL edge measurements."
+repository-code: "https://github.com/Boylenet-Labs/turing"
+url: "https://github.com/Boylenet-Labs/turing"
+abstract: "An empirical systems engineering study grounded in 52 strict RFC 8259 JSON receipts and 1 PCIe offload text receipt from Boylenet-Labs/turing (da38d6222c5765f6c509d1daa2ede67fd46c9c7e). Covers Turing sm_75 hardware ceilings, three-way FlashAttention-Turing attribution on Tesla T4 and GeForce RTX 2080 Ti, 72-shape ExLlamaV3 hgemm_f16acc crossover boundaries, Humming INT4/INT8/FP16 precision ladder and cubin-patch regression, a static Amdahl roofline NO-GO proof for SageAttention INT8, a 4-engine real serving matrix, inline-PTX qsa_sm75_tc, synthetic 25GbE RoCEv2 KV-slab transport, KV-codec ΔPPL trade-offs, and companion Arrow Lake CPU-vs-Vulkan RAPL edge measurements."
 keywords:
   - turing
   - sm_75
@@ -43,12 +43,12 @@ preferred-citation:
   version: "1.0.0"
 references:
   - type: software
-    title: "mcboyle/boylenet-turing (commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e)"
+    title: "Boylenet-Labs/turing (commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e)"
     authors:
       - family-names: Boyle
         given-names: Matthew
         email: 132790785+mcboyle@users.noreply.github.com
         affiliation: "Boylenet Labs"
-    repository-code: "https://github.com/mcboyle/boylenet-turing"
+    repository-code: "https://github.com/Boylenet-Labs/turing"
     commit: "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
     license: Apache-2.0
