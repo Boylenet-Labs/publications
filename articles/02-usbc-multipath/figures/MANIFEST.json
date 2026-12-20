@@ -1,0 +1,69 @@
+{
+  "schema": "boylenet.pub02.figures_manifest.v1",
+  "generator": "scripts/generate_figures.py",
+  "matplotlib_version": "3.10.7+dfsg1",
+  "figures": [
+    {
+      "figure_id": "fig1_usbc_progression_and_asymmetry",
+      "file": "fig1_usbc_progression_and_asymmetry.svg",
+      "sha256": "640c6123dd92aea272d18886057bfd66c30f7b7b9aa29513a20197ed5791663f",
+      "bytes": 146392,
+      "provenance_type": "published_markdown_table_physical_lab",
+      "sources": [
+        "mcboyle/boylenet-usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
+      ]
+    },
+    {
+      "figure_id": "fig1_usbc_progression_and_asymmetry",
+      "file": "fig1_usbc_progression_and_asymmetry.png",
+      "sha256": "928ec9c2c618c985eea60b132d5c8610a47997d373facaba8bed0e3dfab6be88",
+      "bytes": 219804,
+      "provenance_type": "published_markdown_table_physical_lab",
+      "sources": [
+        "mcboyle/boylenet-usbc-net@b12ab0f7d6eb9852b3695fa8c1e6555a23572c42:docs/benchmarks.md"
+      ]
+    },
+    {
+      "figure_id": "fig2_physical_mptcp_stall_and_recovery",
+      "file": "fig2_physical_mptcp_stall_and_recovery.svg",
+      "sha256": "d319475b4d7bcf2e865745bac671246d84732271b74cb4b84d6de509e7119e4e",
+      "bytes": 164972,
+      "provenance_type": "frozen_json_receipts_physical_hardware",
+      "sources": [
+        "receipts/physical_usbc_blest_active_active.json",
+        "receipts/physical_usbc_blest_v2_fixed.json"
+      ]
+    },
+    {
+      "figure_id": "fig2_physical_mptcp_stall_and_recovery",
+      "file": "fig2_physical_mptcp_stall_and_recovery.png",
+      "sha256": "aef8c97dad7299200bd105c844aa9fe67eb9b0a1e90a4bc8e0a6b1bb08ac7353",
+      "bytes": 220640,
+      "provenance_type": "frozen_json_receipts_physical_hardware",
+      "sources": [
+        "receipts/physical_usbc_blest_active_active.json",
+        "receipts/physical_usbc_blest_v2_fixed.json"
+      ]
+    },
+    {
+      "figure_id": "fig3_netns_inverted_and_3path_modes",
+      "file": "fig3_netns_inverted_and_3path_modes.svg",
+      "sha256": "182f9d7bb9770e18c8dad507324d90e5be90ebecbcf47793f0b8c073e38f9c24",
+      "bytes": 136715,
+      "provenance_type": "frozen_json_receipts_synthetic_netns",
+      "sources": [
+        "receipts/netns_inverted_and_4modes_receipt.json"
+      ]
+    },
+    {
+      "figure_id": "fig3_netns_inverted_and_3path_modes",
+      "file": "fig3_netns_inverted_and_3path_modes.png",
+      "sha256": "f261712737cb3db4c2dfddcc74929f8076560a61b38c2d74e8629031a5257b42",
+      "bytes": 154311,
+      "provenance_type": "frozen_json_receipts_synthetic_netns",
+      "sources": [
+        "receipts/netns_inverted_and_4modes_receipt.json"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+[project]
+name = "boylenet-pub02-usbc-multipath"
+version = "1.0.0"
+description = "Publication #2 companion bundle: boylenet-usbc-net (xhci_dbc) and boylenet-multipath (usbc_blest MPTCP)"
+readme = "README.md"
+license = "GPL-2.0-only"
+requires-python = ">=3.10"
+authors = [
+    { name = "Matthew Boyle", email = "132790785+mcboyle@users.noreply.github.com" },
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

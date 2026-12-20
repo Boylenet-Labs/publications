@@ -1,0 +1,84 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Labs Publications: Reproducible Systems Research Articles & Receipt Bundles"
+message: "If you cite this collection of systems research articles, immutable receipt bundles, or verification suites, please use preferred-citation below or the per-article CITATION.cff files inside articles/."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-20"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/Boylenet-Labs/publications"
+url: "https://boylenet-labs.github.io/"
+abstract: "Collected v1.0.0 publication archive from Boylenet Labs bundling three independently verified empirical systems research articles with 54 SHA-256-checked deliverables, strict JSON receipts/manifests, figures, citation metadata, and automated pytest verification suites: (01) Arrow Lake-S concurrent CPU + Arc Vulkan + NPU 3720 execution and OpenVINO numerical bugs, (02) in-kernel USB-C xhci_dbc L3 networking and heterogeneous MPTCP scheduling (GPL-2.0-only per article directory LICENSE), and (03) legacy NVIDIA Turing (sm_75) kernel attribution, dispatch boundaries, quantization ceilings, and synthetic 25GbE RoCEv2 KV-slab transport."
+keywords:
+  - systems-research
+  - reproducibility
+  - gpu
+  - networking
+  - heterogeneous-computing
+  - boylenet-labs
+  - arrow-lake
+  - xhci-dbc
+  - mptcp
+  - turing
+  - sm_75
+preferred-citation:
+  type: report
+  title: "Boylenet Labs Publications v1.0.0: Arrow Lake-S Triad, USB-C xhci_dbc & MPTCP, and Legacy Turing (sm_75) Systems Studies"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-20"
+  version: "1.0.0"
+  url: "https://github.com/Boylenet-Labs/publications"
+references:
+  - type: software
+    title: "Boylenet Labs Triad (Article 01 source, commit 31c281e490c632c8ba0216be8ab9b6e07a77e59f)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/Boylenet-Labs/triad"
+    commit: "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+    license: Apache-2.0
+  - type: software
+    title: "boylenet-usbc-net (Article 02 source, commit b12ab0f7d6eb9852b3695fa8c1e6555a23572c42)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-usbc-net"
+    commit: "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
+    license: GPL-2.0-only
+  - type: software
+    title: "boylenet-multipath (Article 02 source, commit 9191eb05ee91747ef1234a475f3efaf2a2afd009)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-multipath"
+    commit: "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+    license: GPL-2.0-only
+  - type: software
+    title: "boylenet-turing (Article 03 source, commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-turing"
+    commit: "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+    license: Apache-2.0

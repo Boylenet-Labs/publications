@@ -1,0 +1,125 @@
+@misc{boylenet_turing_2026,
+  author       = {Boyle, Matthew},
+  title        = {{boylenet-turing}: Turing (\texttt{sm\_75}) {CUDA} Kernels, {25GbE} {RoCEv2} {KV}-Cache Transport, Upstream Patches, and Honest {NO-GO} Proofs},
+  year         = {2026},
+  month        = dec,
+  howpublished = {GitHub Repository},
+  organization = {Boylenet Labs},
+  url          = {https://github.com/mcboyle/boylenet-turing},
+  note         = {Commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e; 52 JSON receipts + 1 text receipt; Apache-2.0 license}
+}
+
+@techreport{boyle_pub03_turing_2026,
+  author      = {Boyle, Matthew},
+  title       = {Extracting Useful Computation from Legacy {Turing} (\texttt{sm\_75}) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic {25GbE} {RoCEv2} Transport},
+  institution = {Boylenet Labs},
+  year        = {2026},
+  month       = dec,
+  version     = {1.0.0},
+  note        = {Version 1.0.0 local staged companion bundle; reproducible receipts pinned to mcboyle/boylenet-turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e}
+}
+
+@misc{ssiu_flash_attention_turing,
+  author       = {{ssiu and Contributors}},
+  title        = {{flash-attention-turing}: {FlashAttention} for {NVIDIA} {Turing} (\texttt{sm\_75})},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/ssiu/flash-attention-turing},
+  note         = {Unmodified baseline B\_upstream pinned to commit 9ef98fcb506bb1e2fe3cece50935e2935bf6b124; patched fork mcboyle/flash-attention-turing pinned to 4558dc36ecd503fd26057bce1f19aac73956f1d0; missing upstream LICENSE noted}
+}
+
+@misc{exllamav3_repo,
+  author       = {{turboderp-org and Contributors}},
+  title        = {{ExLlamaV3}: Quantized {LLM} Inference Library},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/turboderp-org/exllamav3},
+  note         = {Upstream master 4a6d9e2 (7-char pin recorded in receipts); mcboyle/exllamav3 opt-in sm\_75 hgemm\_f16acc fork 9dfc771 (7-char pin recorded in receipts)}
+}
+
+@misc{humming_repo,
+  author       = {{vLLM Project / Humming Contributors}},
+  title        = {{Humming}: Quantized {MMA} Kernels Across {NVIDIA} Architectures},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/vllm-project/humming},
+  note         = {mcboyle/humming sm\_75 64 KiB SMEM and WSL2 libcuda.so.1 fix e78ec9e (7-char pin recorded in boylenet-turing)}
+}
+
+@misc{sageattention_repo,
+  author       = {{thu-ml / SageAttention Contributors}},
+  title        = {{SageAttention}: {INT8} {QK} + {FP16} {PV} Quantized Attention},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/thu-ml/SageAttention},
+  note         = {Audited statically at commit eed55af (v2.2.0, 7-char pin recorded in boylenet-turing); determined NO-GO on sm\_75 by Amdahl roofline (1.29x kernel ceiling)}
+}
+
+@misc{freetoken_repo,
+  author       = {{FlashML-org / FreeToken Contributors}},
+  title        = {{FreeToken}: Sparse {QSA} and Expert-Offloaded Serving},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/FlashML-org/FreeToken},
+  note         = {Upstream 7406070 / c1574b3 hit OutOfResources 98304 > 65536 B SMEM; mcboyle/FreeToken fix c50c63e (7-char pins recorded in boylenet-turing)}
+}
+
+@misc{qwen3_1_7b_model,
+  author       = {{Qwen Team}},
+  title        = {{Qwen/Qwen3-1.7B} Pretrained Checkpoint ({FP16} and {EXL3})},
+  year         = {2025},
+  howpublished = {Hugging Face Model Hub},
+  url          = {https://huggingface.co/Qwen/Qwen3-1.7B},
+  note         = {Evaluated across P0-A 3-way attribution, P1-A 4-engine serving matrix (EXL3 via async0x42/Qwen3-1.7B-exl3\_4.0bpw), and P1-B KV-codec delta-PPL receipts}
+}
+
+@misc{flashinfer_0_7_7,
+  author       = {{FlashInfer Contributors}},
+  title        = {{FlashInfer} 0.7.7 Paged Attention Kernels on {Tesla T4}},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/flashinfer-ai/flashinfer},
+  note         = {59/59 PASS validation receipt vllm\_47549\_t4\_receipt.json}
+}
+
+@misc{ctranslate2_repo,
+  author       = {{OpenNMT / CTranslate2 Contributors}},
+  title        = {{CTranslate2} 4.7.0 / 4.8.0 / 4.9.4 ({Issue \#2064} {Tesla T4} Validation)},
+  year         = {2026},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/OpenNMT/CTranslate2},
+  note         = {54/54 PASS validation receipt ctranslate2\_2064\_t4\_receipt.json}
+}
+
+@manual{nvidia_ptx_isa,
+  author       = {{NVIDIA Corporation}},
+  title        = {{PTX} Parallel Thread Execution {ISA} Reference (Turing \texttt{sm\_75} \texttt{mma.sync} Instructions)},
+  organization = {NVIDIA Corporation},
+  year         = {2025},
+  url          = {https://docs.nvidia.com/cuda/parallel-thread-execution/},
+  note         = {m16n8k8 FP16, m8n8k16 INT8, m8n8k32 INT4, and ldmatrix.m8n8 instructions}
+}
+
+@inproceedings{dao2022flashattention,
+  author    = {Dao, Tri and Fu, Daniel Y. and Ermon, Stefano and Rudra, Atri and R{\'e}, Christopher},
+  title     = {{FlashAttention}: Fast and Memory-Efficient Exact Attention with {IO}-Awareness},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2022},
+  url       = {https://arxiv.org/abs/2205.14135}
+}
+
+@inproceedings{dao2023flashattention2,
+  author    = {Dao, Tri},
+  title     = {{FlashAttention-2}: Faster Attention with Better Parallelism and Work Partitioning},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  url       = {https://arxiv.org/abs/2307.08691}
+}
+
+@inproceedings{zhang2024sageattention,
+  author    = {Zhang, Jintao and Wei, Jia and Zhang, Pengle and Zhu, Jun and Chen, Jianfei},
+  title     = {{SageAttention}: Accurate 8-Bit Attention for Plug-and-Play Inference Acceleration},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  url       = {https://arxiv.org/abs/2410.02367}
+}

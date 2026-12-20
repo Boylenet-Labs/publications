@@ -1,0 +1,39 @@
+{
+  "schema": "boylenet.labs.receipt_manifest.v1",
+  "source_repository": "Boylenet-Labs/triad",
+  "source_url": "https://github.com/Boylenet-Labs/triad",
+  "source_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f",
+  "copied_date_utc": "2026-12-20",
+  "files": [
+    {
+      "local_path": "receipts/arrow_lake_triad_benchmark.json",
+      "source_path": "benchmarks/receipts/arrow_lake_triad_benchmark.json",
+      "bytes": 11189,
+      "sha256": "6de66529bcc743cc1335aeeccaf3082965cbbfc059257a3a1011a985c1aded05"
+    },
+    {
+      "local_path": "receipts/triad_3node_scaling.json",
+      "source_path": "benchmarks/receipts/triad_3node_scaling.json",
+      "bytes": 26208,
+      "sha256": "73b44661d57f57847c26b14b1807a08e702ace01182986b6f0eb49e38e16c914"
+    },
+    {
+      "local_path": "receipts/arrow_lake_npu_40411.json",
+      "source_path": "benchmarks/receipts/arrow_lake_npu_40411.json",
+      "bytes": 23804,
+      "sha256": "f8f97f1e113e6dd0ec67d77d589026b8df7d4c60fa477db06a172aa579b43977"
+    },
+    {
+      "local_path": "receipts/arc_f16_nan_triage.json",
+      "source_path": "benchmarks/receipts/arc_f16_nan_triage.json",
+      "bytes": 14287,
+      "sha256": "dc5a6fcc0093f6a1a1b4bb15a3167b57e1a93e352081a200f1d4dfe5bbdcabdd"
+    },
+    {
+      "local_path": "repro/repro_openvino_matmul_int32_f16_nan.py",
+      "source_path": "scripts/repro_openvino_matmul_int32_f16_nan.py",
+      "lines": 58,
+      "sha256": "81cdca1aefecea4ea652e703ec2fea76408045b79e696811e6d7ce816a5a7f56"
+    }
+  ]
+}

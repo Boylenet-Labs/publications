@@ -1,0 +1,67 @@
+# Boylenet Labs Publications
+
+Reproducible systems research articles, SHA-256-verified receipt bundles, citation metadata, and automated consistency test suites from **[Boylenet Labs](https://boylenet-labs.github.io/)** — *"How much useful computation can we extract from hardware people already own?"*
+
+**Release:** `v1.0.0` · **Portal:** <https://boylenet-labs.github.io/> · **Repository:** <https://github.com/Boylenet-Labs/publications>
+
+## Published Articles (`v1.0.0`)
+
+All three articles in this release include immutable `SHA256SUMS` manifests (`11 + 23 + 20 = 54` verified files), machine-readable receipt manifests, figures, BibTeX/CFF 1.2.0/Zenodo metadata, and standalone `pytest` verification suites.
+
+| # | Article | Bundle Path | License | Pinned Source Provenance | Checksums & Tests |
+| --- | --- | --- | --- | --- | --- |
+| **01** | **Three Compute Engines, One Package: Concurrent CPU + Arc Vulkan + NPU 3720 Execution and Cross-Platform OpenVINO Numerical Bugs on Arrow Lake-S** | [`articles/01-arrow-lake-triad/`](articles/01-arrow-lake-triad/ARTICLE.md) | `Apache-2.0` | [`Boylenet-Labs/triad`](https://github.com/Boylenet-Labs/triad) @ `31c281e490c632c8ba0216be8ab9b6e07a77e59f` | `11/11` `SHA256SUMS`, `5` tests (`tests/test_article_01_consistency.py`) |
+| **02** | **4.4 Gbps Bidirectional Over a Debug Port: In-Kernel USB-C `xhci_dbc` Networking, Heterogeneous MPTCP Scheduling (4.322 Gbps Combined), and a `0.002 Gbps` Stall Investigation** | [`articles/02-usbc-multipath/`](articles/02-usbc-multipath/ARTICLE.md) | `GPL-2.0-only` | [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) @ `b12ab0f7d6eb9852b3695fa8c1e6555a23572c42` · [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) @ `9191eb05ee91747ef1234a475f3efaf2a2afd009` | `23/23` `SHA256SUMS`, `9` tests (`articles/02-usbc-multipath/tests/`) |
+| **03** | **Extracting Useful Computation from Legacy Turing (`sm_75`) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic 25GbE RoCEv2 Transport** | [`articles/03-turing-sm75/`](articles/03-turing-sm75/ARTICLE.md) | `Apache-2.0` | [`mcboyle/boylenet-turing`](https://github.com/mcboyle/boylenet-turing) @ `da38d6222c5765f6c509d1daa2ede67fd46c9c7e` | `20/20` `SHA256SUMS`, `8` tests (`articles/03-turing-sm75/tests/`) |
+
+### Article Summaries
+
+- **Article 01 ([`articles/01-arrow-lake-triad/`](articles/01-arrow-lake-triad/ARTICLE.md))** — Single-node CPU vs NPU 3720 vs Arc Vulkan 1.4, full-Triad power additivity using on-package Intel RAPL `pkg`/`psys` MSRs (not external wall-meter watts), 3-node NTP-aligned counterbalanced scaling, Linux reproduction of `openvinotoolkit/openvino#40411`, and a 58-line zero-download standalone reproducer for a distinct `MatMulInteger` (`int32 -> f16`) overflow bug.
+- **Article 02 ([`articles/02-usbc-multipath/`](articles/02-usbc-multipath/ARTICLE.md))** — In-kernel Linux `xhci_dbc` L3 networking (`4.379 Gbps` bidirectional debug-port aggregate, `65 µs` min RTT, Bugzilla `#222348`) paired with `1000Mb/s` `MTU 9000` Ethernet under the `usbc_blest` MPTCP scheduler (`4.322 Gbps` combined active-active). Preserves the immutable `0.002 Gbps` `CLOSE-WAIT` stall negative control (`SHA-256 852c5283...`), documents `SO_RCVBUF=4 MiB` stall elimination across all `24/24` v2 physical runs, and separates physical hardware receipts from synthetic `netns` evaluations. Distributed under `GPL-2.0-only` per [`articles/02-usbc-multipath/LICENSE`](articles/02-usbc-multipath/LICENSE).
+- **Article 03 ([`articles/03-turing-sm75/`](articles/03-turing-sm75/ARTICLE.md))** — Empirical study of Tesla T4 (`70 W`) and GeForce RTX 2080 Ti (`250 W`) `sm_75` silicon covering three-way FlashAttention-Turing attribution, 72-shape ExLlamaV3 `hgemm_f16acc` crossover boundaries, Humming precision ladder and cubin-patch regression, static Amdahl roofline `NO-GO` proof for SageAttention INT8, inline-PTX `qsa_sm75_tc`, synthetic 25GbE RoCEv2 KV-slab transport (separated from end-to-end serving), KV-codec `ΔPPL` trade-offs, and companion Arrow Lake RAPL edge measurements. Note: raw source receipts (`52` JSON + `1` TXT) reside in the pinned `boylenet-turing` repository; standalone verification checks manifests, figures, checksums, citation schemas, and article consistency, and verifies raw receipts whenever `BOYLENET_TURING_REPO` is provided.
+
+## Upcoming & Held Drafts
+
+- **Fabric V2.1 paper** — **Pending live run completion.** Companion source repository: [`Boylenet-Labs/fabric`](https://github.com/Boylenet-Labs/fabric).
+- **llama.cpp RPC serialization outline** — [`articles/02-llamacpp-rpc-serialization/OUTLINE.md`](articles/02-llamacpp-rpc-serialization/OUTLINE.md) is **held pending external maintainer review** of open upstream PR `ggml-org/llama.cpp#35331` (Refs `#35157`; local CPU loopback only).
+
+## Related Boylenet Labs Repositories
+
+| Repository | Status at `v1.0.0` | Role |
+| --- | --- | --- |
+| [`Boylenet-Labs/triad`](https://github.com/Boylenet-Labs/triad) | Live in `Boylenet-Labs` | Arrow Lake CPU + Arc Vulkan + NPU 3720 orchestrator & RAPL telemetry (Article 01 source) |
+| [`Boylenet-Labs/fabric`](https://github.com/Boylenet-Labs/fabric) | Live in `Boylenet-Labs` | Disaggregated KV-cache serving runtime (upcoming Fabric V2.1 paper pending live run) |
+| [`mcboyle/boylenet-turing`](https://github.com/mcboyle/boylenet-turing) | Live (org transfer to `Boylenet-Labs/turing` pending) | Turing `sm_75` kernels, receipts, and charts (Article 03 source) |
+| [`mcboyle/boylenet-usbc-net`](https://github.com/mcboyle/boylenet-usbc-net) | Live (org transfer to `Boylenet-Labs/usbc-net` pending) | Linux kernel USB-C `xhci_dbc` L3 networking drivers (Article 02 source) |
+| [`mcboyle/boylenet-multipath`](https://github.com/mcboyle/boylenet-multipath) | Live (org transfer to `Boylenet-Labs/multipath` pending) | `usbc_blest` MPTCP scheduler and verification harness (Article 02 source) |
+| [`mcboyle/boylenet-security-showcase`](https://github.com/mcboyle/boylenet-security-showcase) | Live (org transfer to `Boylenet-Labs/security-showcase` pending) | Security controls, supply-chain provenance gates, and `xhci_dbc` root-cause notes |
+| `Boylenet-Labs/atlas` | Planned (not yet published on GitHub) | Cross-repository systems index and architecture catalog |
+| `Boylenet-Labs/grid` | Planned (not yet published on GitHub) | Cluster scheduling and multi-node topology evaluation |
+| `Boylenet-Labs/bench` | Planned (not yet published on GitHub) | Shared receipt validator, drift checker, and OPSEC scanner (`boylenet-bench`) |
+
+## Automated Verification
+
+Every pull request and push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using SHA-pinned GitHub Actions:
+
+```bash
+# 1. Verify all 54 SHA-256 checksums across the 3 immutable article bundles
+(cd articles/01-arrow-lake-triad && sha256sum -c SHA256SUMS)   # 11/11 OK
+(cd articles/02-usbc-multipath && sha256sum -c SHA256SUMS)      # 23/23 OK
+(cd articles/03-turing-sm75 && sha256sum -c SHA256SUMS)         # 20/20 OK
+
+# 2. Run all 3 consistency, citation-schema, checksum, and OPSEC suites
+pytest -v
+(cd articles/02-usbc-multipath && pytest -v)
+(cd articles/03-turing-sm75 && pytest -v)
+
+# 3. Lint Python verification scripts and tests
+ruff check --no-cache .
+```
+
+In standalone CI checkouts without sibling `boylenet-turing` or `boylenet-bench` repositories, the external receipt and `boylenet-bench` checks skip explicitly while all standalone manifest, checksum, CFF 1.2.0 schema, arithmetic, hype-free, symlink, and embedded OPSEC checks run unconditionally.
+
+## Citation, Author & License
+
+- **Citation:** See [`CITATION.cff`](CITATION.cff) (CFF 1.2.0) and [`.zenodo.json`](.zenodo.json) at repository root, plus per-article citation files inside each bundle directory.
+- **Author:** Matthew Boyle (`132790785+mcboyle@users.noreply.github.com`), Boylenet Labs.
+- **License:** Repository compilation, root metadata, Article 01 (`articles/01-arrow-lake-triad/`), and Article 03 (`articles/03-turing-sm75/`) are licensed under **Apache License 2.0** — see [`LICENSE`](LICENSE). Article 02 (`articles/02-usbc-multipath/`) is licensed under **`GPL-2.0-only`** — see [`articles/02-usbc-multipath/LICENSE`](articles/02-usbc-multipath/LICENSE).

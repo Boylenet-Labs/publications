@@ -1,0 +1,87 @@
+@software{boylenet_usbc_net_2026,
+  author       = {Boyle, Matthew},
+  title        = {{boylenet-usbc-net}: High-Throughput {Linux} Kernel {L3} Networking over {USB-C} / {xHCI} Debug Capability (\texttt{xhci\_dbc})},
+  year         = {2026},
+  month        = dec,
+  organization = {Boylenet Labs},
+  url          = {https://github.com/mcboyle/boylenet-usbc-net},
+  note         = {Commit b12ab0f7d6eb9852b3695fa8c1e6555a23572c42; GPL-2.0-only (crc32c\_ring\_bench.c is MIT)}
+}
+
+@software{boylenet_multipath_2026,
+  author       = {Boyle, Matthew},
+  title        = {{boylenet-multipath}: Asymmetric {USB-C} + {Ethernet} {MPTCP} Scheduler (\texttt{usbc\_blest}), {eBPF} Upgrader, and {FRR} {OSPF+BFD} Templates},
+  year         = {2026},
+  month        = dec,
+  organization = {Boylenet Labs},
+  url          = {https://github.com/mcboyle/boylenet-multipath},
+  note         = {Commit 9191eb05ee91747ef1234a475f3efaf2a2afd009; GPL-2.0-only}
+}
+
+@techreport{boyle_pub02_usbc_multipath_2026,
+  author      = {Boyle, Matthew},
+  title       = {4.4 {Gbps} Bidirectional Over a Debug Port: In-Kernel {USB-C} \texttt{xhci\_dbc} Networking, Heterogeneous {MPTCP} Scheduling (4.322 {Gbps} Combined), and a 0.002 {Gbps} Stall Investigation},
+  institution = {Boylenet Labs},
+  year        = {2026},
+  month       = dec,
+  note        = {Version 1.0.0 local staged engineering article draft; receipts pinned to boylenet-usbc-net b12ab0f7d6eb9852b3695fa8c1e6555a23572c42 and boylenet-multipath 9191eb05ee91747ef1234a475f3efaf2a2afd009}
+}
+
+@misc{linux_bugzilla_222348,
+  author       = {Boyle, Matthew},
+  title        = {{Linux Kernel Bugzilla \#222348}: \texttt{xhci\_dbc} Permanent ``failed to queue trbs'' Wedge After 254 {TRBs} (Commit \texttt{7ee645963075})},
+  howpublished = {Kernel.org Bugzilla},
+  year         = {2026},
+  url          = {https://bugzilla.kernel.org/show_bug.cgi?id=222348}
+}
+
+@manual{xhci_spec_1_2,
+  author       = {{Intel Corporation}},
+  title        = {eXtensible Host Controller Interface for Universal Serial Bus ({xHCI}), Revision 1.2 (Section 7.6.8.6: Debug Capability Control Register \texttt{DCCTRL})},
+  organization = {Intel Corporation},
+  year         = {2019}
+}
+
+@techreport{rfc8684_mptcp,
+  author      = {Ford, Alan and Raiciu, Costin and Handley, Mark and Bonaventure, Olivier and Paasch, Christoph},
+  title       = {{TCP} Extensions for Multipath Operation with Multiple Addresses},
+  type        = {RFC},
+  number      = {8684},
+  institution = {IETF},
+  year        = {2020},
+  url         = {https://www.rfc-editor.org/rfc/rfc8684}
+}
+
+@inproceedings{ferlin2016blest,
+  author    = {Ferlin, Simone and Alay, {\"O}zg{\"u} and Mehani, Olivier and Boreli, Roksana},
+  title     = {{BLEST}: Blocking Estimation-Based {MPTCP} Scheduler for Heterogeneous Networks},
+  booktitle = {IFIP Networking Conference (IFIP Networking) and Workshops},
+  pages     = {431--439},
+  year      = {2016}
+}
+
+@techreport{rfc1624_csum,
+  author      = {Rijsinghani, Anil},
+  title       = {Computation of the Internet Checksum via Incremental Update},
+  type        = {RFC},
+  number      = {1624},
+  institution = {IETF},
+  year        = {1994},
+  url         = {https://www.rfc-editor.org/rfc/rfc1624}
+}
+
+@misc{mptcp_net_next_a7ba9265,
+  author       = {{MPTCP Upstream Contributors}},
+  title        = {\texttt{multipath-tcp/mptcp\_net-next} (\texttt{export} HEAD \texttt{a7ba9265ff}: \texttt{net/mptcp/protocol.c} Backlog Cap and Spool Gate Fix)},
+  howpublished = {GitHub Repository},
+  url          = {https://github.com/multipath-tcp/mptcp_net-next},
+  note         = {Verified lines 773--780 and 2445--2455 referenced in boylenet-multipath physical\_usbc\_blest\_v2\_fixed.json}
+}
+
+@inproceedings{hoiland2018xdp,
+  author    = {H{\o}iland-J{\o}rgensen, Toke and Brouer, Jesper Dangaard and Borkmann, Daniel and Fastabend, John and Herbert, Tom and Ahern, David and Miller, David},
+  title     = {The {eXpress} Data Path: Fast Programmable Packet Processing in the Operating System Kernel},
+  booktitle = {Proceedings of the 14th International Conference on Emerging Networking EXperiments and Technologies (CoNEXT)},
+  pages     = {54--66},
+  year      = {2018}
+}

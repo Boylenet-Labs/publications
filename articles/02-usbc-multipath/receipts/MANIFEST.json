@@ -1,0 +1,64 @@
+{
+  "schema": "boylenet.pub02.receipts_manifest.v1",
+  "source_repositories": {
+    "boylenet_usbc_net": {
+      "url": "https://github.com/mcboyle/boylenet-usbc-net",
+      "commit": "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42",
+      "license": "GPL-2.0-only (benchmarks/micro/crc32c_ring_bench.c is MIT)",
+      "note": "No raw JSON receipts are committed in boylenet-usbc-net at this commit; lab measurements are cited from README.md and docs/benchmarks.md and are kept distinct from verbatim JSON receipts below."
+    },
+    "boylenet_multipath": {
+      "url": "https://github.com/mcboyle/boylenet-multipath",
+      "commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "license": "GPL-2.0-only",
+      "note": "All 5 JSON receipts below are copied byte-for-byte from benchmarks/receipts/."
+    }
+  },
+  "receipts": [
+    {
+      "file": "physical_usbc_blest_active_active.json",
+      "source_repo": "mcboyle/boylenet-multipath",
+      "source_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "source_path": "benchmarks/receipts/physical_usbc_blest_active_active.json",
+      "sha256": "852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388",
+      "environment": "physical_hardware_immutable_negative_control",
+      "notes": "Preserved verbatim with original 2.5GbE/MTU 1500 header text prior to ethtool correction (1000Mb/s, MTU 9000). Captures the 0.002 Gbps CLOSE-WAIT stall on node-b -> node-a."
+    },
+    {
+      "file": "physical_usbc_blest_backup.json",
+      "source_repo": "mcboyle/boylenet-multipath",
+      "source_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "source_path": "benchmarks/receipts/physical_usbc_blest_backup.json",
+      "sha256": "2c3f9771ed4cdd6dbfe36b86e8efbbec053ae9b488a3d419ef284f0af4c747b5",
+      "environment": "physical_hardware_historical_v1",
+      "notes": "Preserved verbatim with original 2.5GbE/MTU 1500 header text prior to ethtool correction (1000Mb/s, MTU 9000). Backup-flag Ethernet baseline."
+    },
+    {
+      "file": "physical_usbc_blest_v2_fixed.json",
+      "source_repo": "mcboyle/boylenet-multipath",
+      "source_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "source_path": "benchmarks/receipts/physical_usbc_blest_v2_fixed.json",
+      "sha256": "d0a735314fd5f8b78afc5eae5a74e9c7553b321ed36de249fc0f2cddacd47c19",
+      "environment": "physical_hardware_v2_fixed",
+      "notes": "24/24 zero-stall runs on node-a <-> node-b (SO_RCVBUF=4 MiB, USB-C MTU 16384 + 1000Mb/s Ethernet MTU 9000)."
+    },
+    {
+      "file": "netns_asym_v2_receipt.json",
+      "source_repo": "mcboyle/boylenet-multipath",
+      "source_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "source_path": "benchmarks/receipts/netns_asym_v2_receipt.json",
+      "sha256": "38d80def574f430ff99c20aed489467320a508f5bb7219e7c81476f75cd011bd",
+      "environment": "synthetic_netns_tbf_netem",
+      "notes": "Official netns_asym_bench.py --execute run (asym, flap, mixed-eth-usbc)."
+    },
+    {
+      "file": "netns_inverted_and_4modes_receipt.json",
+      "source_repo": "mcboyle/boylenet-multipath",
+      "source_commit": "9191eb05ee91747ef1234a475f3efaf2a2afd009",
+      "source_path": "benchmarks/receipts/netns_inverted_and_4modes_receipt.json",
+      "sha256": "941d4f963ac206a10604d42b4e3d6c20f695b560e820dc149602f5f6cf9427b0",
+      "environment": "synthetic_netns_tbf_netem",
+      "notes": "18 MP_JOIN-verified runs (inverted_asym_joined, asym_rev_joined, mixed_3path_sym_delay) plus 36 extended_suite_runs retained verbatim."
+    }
+  ]
+}

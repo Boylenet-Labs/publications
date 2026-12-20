@@ -1,0 +1,52 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Triad Companion Bundle: Arrow Lake-S Measurements & Reproducer"
+message: "If you cite this engineering article, its reproducible receipts, or the standalone MatMulInteger int32-to-f16 reproducer, please use preferred-citation below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-20"
+version: "1.0.0-draft"
+license: Apache-2.0
+repository-code: "https://github.com/Boylenet-Labs/triad"
+url: "https://github.com/Boylenet-Labs/triad"
+abstract: "Companion bundle and empirical engineering study measuring concurrent execution of CPU (6P+8E), integrated Arc GPU (Vulkan 1.4, 48 EUs), and NPU 3720 on consumer Intel Core Ultra 5 235T (Arrow Lake-S) systems using on-package Intel RAPL pkg/psys telemetry (not external wall-meter watts). Covers single-node power additivity, 3-node NTP-aligned counterbalanced scaling, Linux reproduction of openvinotoolkit/openvino#40411, and root-cause attribution plus a 58-line standalone reproducer for a distinct MatMulInteger int32-to-f16 overflow bug under OpenVINO f16 compression."
+keywords:
+  - arrow-lake
+  - heterogeneous-computing
+  - intel-npu
+  - vulkan
+  - openvino
+  - rapl
+  - numerical-correctness
+  - energy-benchmarking
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "Three Compute Engines, One Package: Concurrent CPU + Arc Vulkan + NPU 3720 Execution and Cross-Platform OpenVINO Numerical Bugs on Arrow Lake-S"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-20"
+  version: "1.0.0-draft"
+  url: "https://github.com/Boylenet-Labs/triad"
+references:
+  - type: software
+    title: "Boylenet Triad (commit 31c281e490c632c8ba0216be8ab9b6e07a77e59f)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/Boylenet-Labs/triad"
+    commit: "31c281e490c632c8ba0216be8ab9b6e07a77e59f"
+    license: Apache-2.0

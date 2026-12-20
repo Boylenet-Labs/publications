@@ -1,0 +1,54 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Pub #3 Companion Bundle: Legacy Turing (sm_75) Silicon Acceleration"
+message: "If you cite this engineering article or its reproducible companion bundle, please use preferred-citation below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-20"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/mcboyle/boylenet-turing"
+url: "https://github.com/mcboyle/boylenet-turing"
+abstract: "An empirical systems engineering study grounded in 52 strict RFC 8259 JSON receipts and 1 PCIe offload text receipt from mcboyle/boylenet-turing (da38d6222c5765f6c509d1daa2ede67fd46c9c7e). Covers Turing sm_75 hardware ceilings, three-way FlashAttention-Turing attribution on Tesla T4 and GeForce RTX 2080 Ti, 72-shape ExLlamaV3 hgemm_f16acc crossover boundaries, Humming INT4/INT8/FP16 precision ladder and cubin-patch regression, a static Amdahl roofline NO-GO proof for SageAttention INT8, a 4-engine real serving matrix, inline-PTX qsa_sm75_tc, synthetic 25GbE RoCEv2 KV-slab transport, KV-codec ΔPPL trade-offs, and companion Arrow Lake CPU-vs-Vulkan RAPL edge measurements."
+keywords:
+  - turing
+  - sm_75
+  - tesla-t4
+  - rtx-2080-ti
+  - flash-attention
+  - exllamav3
+  - humming
+  - sage-attention
+  - rocev2
+  - kv-cache
+  - quantization
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "Extracting Useful Computation from Legacy Turing (sm_75) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic 25GbE RoCEv2 Transport"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-20"
+  version: "1.0.0"
+references:
+  - type: software
+    title: "mcboyle/boylenet-turing (commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-turing"
+    commit: "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+    license: Apache-2.0

@@ -1,0 +1,61 @@
+{
+  "source_repository": "https://github.com/mcboyle/boylenet-turing",
+  "source_commit": "da38d6222c5765f6c509d1daa2ede67fd46c9c7e",
+  "figure_count": 9,
+  "figures": [
+    {
+      "filename": "exl3_hgemm_m_crossover.png",
+      "bytes": 736617,
+      "sha256": "f478ede8feaef863c7183e165520e2f9a3f6f6fa7e1856ad566fb5233e2377f8",
+      "source_path": "charts/exl3_hgemm_m_crossover.png"
+    },
+    {
+      "filename": "fa75_vs_sdpa_turing.png",
+      "bytes": 237244,
+      "sha256": "d72501cb0971cd62d5b81df77896383fd6fa6806c33bfb5d39e7cdda6a0a4498",
+      "source_path": "charts/fa75_vs_sdpa_turing.png"
+    },
+    {
+      "filename": "fa_turing_3way_attribution.png",
+      "bytes": 302688,
+      "sha256": "febafd4fb5e2de2cf432ce3ff9ce1221667926517e2962e7df0ce6392f23c25d",
+      "source_path": "charts/fa_turing_3way_attribution.png"
+    },
+    {
+      "filename": "humming_sm75_precision_ladder.png",
+      "bytes": 349147,
+      "sha256": "ed260d0387ed8b70a0cd6edb2fe874651753663be26b07ed652f4f796c1cdbfe",
+      "source_path": "charts/humming_sm75_precision_ladder.png"
+    },
+    {
+      "filename": "m1_qsa_tc_vs_triton36.png",
+      "bytes": 266978,
+      "sha256": "796642ebb7c270c3fa300b4ff3a4fe84b057ea7a780cee9dd1c2745361db7d73",
+      "source_path": "charts/m1_qsa_tc_vs_triton36.png"
+    },
+    {
+      "filename": "rocev2_kv_transfer_latency.png",
+      "bytes": 418181,
+      "sha256": "95f1aedc009d778e24d88f2276138f73326e99432683989440fdae66ccbfce93",
+      "source_path": "charts/rocev2_kv_transfer_latency.png"
+    },
+    {
+      "filename": "rocev2_kv_vs_recompute_crossover.png",
+      "bytes": 612205,
+      "sha256": "448b65583739461deb527825b0ebc7d8da1f5a46e1d68ed2f0002b8101b5ddde",
+      "source_path": "charts/rocev2_kv_vs_recompute_crossover.png"
+    },
+    {
+      "filename": "sage_attention_amdahl_roofline.png",
+      "bytes": 357394,
+      "sha256": "5a5f9a2cdf2efcc2e1241c7fce98af36ca1c746f2dc9c8bd6616ebffaf34efa8",
+      "source_path": "charts/sage_attention_amdahl_roofline.png"
+    },
+    {
+      "filename": "tok_per_watt_crown.png",
+      "bytes": 372967,
+      "sha256": "b28b4ddd0bf82dc132c251e66c06d7a1fde5b954345d9d45880510315fb9c925",
+      "source_path": "charts/tok_per_watt_crown.png"
+    }
+  ]
+}

@@ -1,0 +1,101 @@
+@software{boylenet_triad_2026,
+  author       = {Boyle, Matthew},
+  title        = {{Boylenet Triad}: Concurrent {CPU}, {Arc Vulkan 1.4}, and {NPU 3720} Execution on {Intel Arrow Lake-S}},
+  year         = {2026},
+  month        = dec,
+  organization = {Boylenet Labs},
+  url          = {https://github.com/Boylenet-Labs/triad},
+  note         = {Commit 31c281e490c632c8ba0216be8ab9b6e07a77e59f; Apache-2.0 license}
+}
+
+@techreport{boyle_triad_article_2026,
+  author      = {Boyle, Matthew},
+  title       = {Three Compute Engines, One Package: Concurrent {CPU} + {Arc Vulkan} + {NPU 3720} Execution and Cross-Platform {OpenVINO} Numerical Bugs on {Arrow Lake-S}},
+  institution = {Boylenet Labs},
+  year        = {2026},
+  month       = dec,
+  url         = {https://github.com/Boylenet-Labs/triad},
+  note        = {Local staged engineering article draft; reproducible receipts pinned to Boylenet-Labs/triad commit 31c281e490c632c8ba0216be8ab9b6e07a77e59f}
+}
+
+@misc{openvino_issue_40411,
+  author       = {{OpenVINO Contributors}},
+  title        = {{OpenVINO Issue \#40411} (descriptive summary: {NPU} compiler numerical corruption on batched and {QDQ} models)},
+  year         = {2026},
+  howpublished = {GitHub Issue},
+  url          = {https://github.com/openvinotoolkit/openvino/issues/40411},
+  note         = {Referenced in arrow\_lake\_npu\_40411.json; verify exact live issue title before external publication. Linux compiler 524293 reproduction tested 2026-12-20}
+}
+
+@misc{openvino_issue_40715,
+  author       = {{OpenVINO Contributors}},
+  title        = {{OpenVINO Issue \#40715} (descriptive summary: shared constant {NoClamp} overflow under {f16} compression)},
+  year         = {2026},
+  howpublished = {GitHub Issue},
+  url          = {https://github.com/openvinotoolkit/openvino/issues/40715},
+  note         = {Verify exact live issue title before external publication. Ruled out as root cause of all-MiniLM-L6-v2 model\_quantized.onnx NaN in arc\_f16\_nan\_triage.json}
+}
+
+@misc{openvino_issue_41305,
+  author       = {{OpenVINO Contributors}},
+  title        = {{OpenVINO Issue \#41305} (descriptive summary: activation overflow past {FP16} max 65,504 under {f16} compression)},
+  year         = {2026},
+  howpublished = {GitHub Issue},
+  url          = {https://github.com/openvinotoolkit/openvino/issues/41305},
+  note         = {Verify exact live issue title before external publication. Same broad defect class as MatMulInteger int32-to-f16 overflow; distinct op pattern in arc\_f16\_nan\_triage.json}
+}
+
+@misc{xenova_minilm_l6_v2_onnx,
+  author       = {{Sentence-Transformers / Xenova}},
+  title        = {{Xenova/all-MiniLM-L6-v2} {ONNX} Checkpoints (\texttt{model.onnx} and \texttt{model\_quantized.onnx})},
+  howpublished = {Hugging Face Model Hub},
+  url          = {https://huggingface.co/Xenova/all-MiniLM-L6-v2},
+  note         = {SHA-256 verified in arrow\_lake\_npu\_40411.json and arc\_f16\_nan\_triage.json: model.onnx 759c3cd2b7fe7e93933ad23c4c9181b7396442a2ed746ec7c1d46192c469c46e, model\_quantized.onnx afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1}
+}
+
+@misc{qwen25_coder_05b,
+  author       = {{Qwen Team}},
+  title        = {{Qwen2.5-Coder} 0.5B (\texttt{qwen2.5-coder:0.5b} via {Ollama} {Vulkan} Backend)},
+  howpublished = {Ollama Model Library},
+  url          = {https://ollama.com/library/qwen2.5-coder:0.5b},
+  note         = {Measured with OLLAMA\_VULKAN=1 and OLLAMA\_IGPU\_ENABLE=1; loaded Vulkan footprint 460,817,693 B on Ollama 0.40.18 (Nodes A/B), 460,062,719 B on Ollama 0.40.12 (Node C)}
+}
+
+@misc{openvino_bge_m3_int8_ov,
+  author       = {{OpenVINO Model Hub}},
+  title        = {{OpenVINO/bge-m3-int8-ov}},
+  howpublished = {Hugging Face Model Hub},
+  url          = {https://huggingface.co/OpenVINO/bge-m3-int8-ov},
+  note         = {Structural check only in arrow\_lake\_npu\_40411.json: static [1, 256], weights-only u8, group\_size=-1, 0 FakeQuantize ops, 144 MatMul ops}
+}
+
+@manual{intel_sdm_rapl,
+  author       = {{Intel Corporation}},
+  title        = {Intel 64 and IA-32 Architectures Software Developer's Manual, Volume 3B: System Programming Guide (RAPL Energy Status MSRs)},
+  organization = {Intel Corporation},
+  url          = {https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html},
+  note         = {On-package RAPL pkg and psys counters exposed via Linux powercap; not calibrated against external AC wall-outlet power meters}
+}
+
+@misc{openvino_2026_4_1,
+  author       = {{Intel OpenVINO}},
+  title        = {{OpenVINO} Toolkit 2026.4.1 (\texttt{2026.4.1-22982-e213a147257-releases/2026/4}) with {intel-level-zero-npu} 1.39.1},
+  year         = {2026},
+  url          = {https://github.com/openvinotoolkit/openvino},
+  note         = {Driver compiler NPU\_COMPILER\_VERSION=524293; iGPU userspace libze-intel-gpu1 26.05.37020.3-1}
+}
+
+@misc{mesa_vulkan_26_2_4,
+  author       = {{Mesa 3D Contributors}},
+  title        = {{Mesa} 26.2.4 ({ANV} {Vulkan} API 1.4.354, conformance 1.4.0.0) on {Intel} Graphics ({ARL}, 0x8086:0x7d67)},
+  year         = {2026},
+  url          = {https://www.mesa3d.org/},
+  note         = {Ubuntu 26.04.1 LTS, Linux 7.0.0, libvulkan1 1.4.341.0-1}
+}
+
+@misc{chrony_ntp,
+  author       = {Lichvar, Miroslav and {chrony Contributors}},
+  title        = {chrony: Versatile Implementation of the Network Time Protocol ({NTP})},
+  url          = {https://chrony-project.org/},
+  note         = {Used to align 3-node 32.0 s common wall-clock windows (max offset 0.0226 ms across trials)}
+}

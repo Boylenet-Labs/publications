@@ -1,0 +1,90 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install verification dependencies
+        run: python -m pip install --upgrade pip && python -m pip install pytest ruff pyyaml jsonschema
+
+      - name: Verify SHA256SUMS across all 3 article bundles (54/54 files)
+        run: |
+          set -euo pipefail
+          c1=$(cd articles/01-arrow-lake-triad && sha256sum -c SHA256SUMS | grep -c ': OK$')
+          c2=$(cd articles/02-usbc-multipath && sha256sum -c SHA256SUMS | grep -c ': OK$')
+          c3=$(cd articles/03-turing-sm75 && sha256sum -c SHA256SUMS | grep -c ': OK$')
+          echo "SHA256SUMS verified: art01=${c1} art02=${c2} art03=${c3} total=$((c1 + c2 + c3))"
+          test "$c1" -eq 11
+          test "$c2" -eq 23
+          test "$c3" -eq 20
+
+      - name: Validate root CITATION.cff (CFF 1.2.0 subset) and .zenodo.json (strict RFC 8259)
+        run: |
+          python - <<'PY'
+          import json
+          import sys
+          from pathlib import Path
+          import jsonschema
+          import yaml
+
+          sys.path.insert(0, str(Path("articles/03-turing-sm75/tests")))
+          from test_pub03_consistency import CFF_1_2_0_SCHEMA
+
+          cff = yaml.safe_load(Path("CITATION.cff").read_text(encoding="utf-8"))
+          jsonschema.validate(instance=cff, schema=CFF_1_2_0_SCHEMA)
+          assert cff["type"] == "software"
+          assert cff["version"] == "1.0.0"
+
+          def _reject_const(tok: str) -> None:
+              raise ValueError(f"Non-RFC-8259 token: {tok!r}")
+
+          def _reject_dupes(pairs: list[tuple[str, object]]) -> dict[str, object]:
+              out: dict[str, object] = {}
+              for k, v in pairs:
+                  if k in out:
+                      raise ValueError(f"Duplicate JSON key: {k!r}")
+                  out[k] = v
+              return out
+
+          zen = json.loads(
+              Path(".zenodo.json").read_text(encoding="utf-8"),
+              parse_constant=_reject_const,
+              object_pairs_hook=_reject_dupes,
+          )
+          assert zen["version"] == "1.0.0"
+          assert zen["upload_type"] == "publication"
+          assert "doi" not in zen
+          print("Root CITATION.cff and .zenodo.json OK")
+          PY
+
+      - name: Verify Article 01 suite
+        run: pytest -v
+
+      - name: Verify Article 02 suite
+        run: (cd articles/02-usbc-multipath && pytest -v)
+
+      - name: Verify Article 03 suite
+        run: (cd articles/03-turing-sm75 && pytest -v)
+
+      - name: Lint with ruff
+        run: ruff check --no-cache .

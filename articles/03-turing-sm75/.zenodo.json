@@ -1,0 +1,69 @@
+{
+  "title": "Extracting Useful Computation from Legacy Turing (sm_75) Silicon: Three-Way Kernel Attribution, Evidence-Based Dispatch Boundaries, Quantization Ceilings, and Synthetic 25GbE RoCEv2 Transport",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible companion bundle for the Boylenet Labs engineering article studying legacy NVIDIA Turing (sm_75) silicon acceleration on Tesla T4 and GeForce RTX 2080 Ti, pinned to mcboyle/boylenet-turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e (52 JSON receipts + 1 PCIe offload text receipt, 9 SHA-256-verified PNG figures). Includes ARTICLE.md, figures/MANIFEST.json, receipts/MANIFEST.json, BibTeX/CFF citation metadata, SHA256SUMS, and automated receipt-consistency pytest checks. Explicitly separates synthetic KV-slab RoCEv2 transport from end-to-end serving and RAPL counters from rated TDP watts, preserving all skip and failure labels verbatim.",
+  "keywords": [
+    "NVIDIA Turing",
+    "sm_75",
+    "Tesla T4",
+    "GeForce RTX 2080 Ti",
+    "FlashAttention-Turing",
+    "ExLlamaV3",
+    "Humming",
+    "SageAttention NO-GO",
+    "RoCEv2",
+    "KV-cache quantization",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-turing",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/ssiu/flash-attention-turing",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/turboderp-org/exllamav3",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/vllm-project/humming",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/thu-ml/SageAttention",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/FlashML-org/FreeToken",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Version 1.0.0 metadata staged locally prior to release tagging and Zenodo archiving. Authoritative receipts remain pinned to mcboyle/boylenet-turing commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e. RoCEv2 49.705 Gbps peak / 49.667 Gbps median values measure synthetic KV slabs, distinct from end-to-end serving. Arrow Lake power figures use Intel RAPL pkg/psys MSRs (not AC wall-meter watts), kept separate from Turing rated TDP."
+}

@@ -1,0 +1,54 @@
+{
+  "title": "Three Compute Engines, One Package: Concurrent CPU + Arc Vulkan + NPU 3720 Execution and Cross-Platform OpenVINO Numerical Bugs on Arrow Lake-S",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0-draft",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible companion bundle for the Boylenet Labs engineering article studying concurrent CPU (6P+8E), integrated Arc GPU (Vulkan 1.4, 48 EUs), and NPU 3720 execution on Intel Core Ultra 5 235T (Arrow Lake-S) systems. Includes the article text, SHA-256-verified strict RFC 8259 JSON receipts and PNG figures copied from Boylenet-Labs/triad main (31c281e490c632c8ba0216be8ab9b6e07a77e59f), a 58-line standalone ONNX/OpenVINO MatMulInteger int32-to-f16 overflow reproducer, BibTeX/CFF citation metadata, and companion consistency tests (located at repository root tests/). All power measurements come from on-package Intel RAPL pkg/psys MSRs (not external wall-meter watts).",
+  "keywords": [
+    "Arrow Lake-S",
+    "heterogeneous computing",
+    "Intel NPU 3720",
+    "Vulkan 1.4",
+    "OpenVINO",
+    "Intel RAPL",
+    "MatMulInteger overflow",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Boylenet-Labs/triad",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/openvinotoolkit/openvino/issues/40411",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/openvinotoolkit/openvino/issues/40715",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/openvinotoolkit/openvino/issues/41305",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "other"
+    }
+  ],
+  "notes": "Draft metadata staged locally prior to repository release tagging and Zenodo archiving. Source commit pinned to Boylenet-Labs/triad 31c281e490c632c8ba0216be8ab9b6e07a77e59f. All power figures report on-package Intel RAPL pkg and psys counters (not external wall-meter readings). AI-assisted drafting and verification disclosure is documented in ARTICLE.md."
+}

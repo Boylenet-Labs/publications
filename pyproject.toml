@@ -1,0 +1,21 @@
+[project]
+name = "boylenet-publications"
+version = "1.0.0"
+description = "Reproducible systems research articles, immutable receipts, and verification suites from Boylenet Labs"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+    { name = "Matthew Boyle", email = "132790785+mcboyle@users.noreply.github.com" },
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"

@@ -1,0 +1,61 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Pub #2 Companion Bundle: boylenet-usbc-net & boylenet-multipath"
+message: "If you cite this engineering article, its reproducible receipts, or the associated kernel patches, please use preferred-citation below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-20"
+version: "1.0.0"
+license: GPL-2.0-only
+# repository-code and url are intentionally omitted at the root until this
+# companion bundle is published; upstream source repos are pinned in references.
+abstract: "Companion bundle and empirical Linux kernel engineering study turning standard 10G USB-C xHCI Debug Capability (xhci_dbc) ports into low-overhead L3 network interfaces (925 Mbps baseline to 2.223 Gbps H->T, 3.424 Gbps T->H, 4.379 Gbps bidirectional USB-C only, 65 us min RTT) and pairing them with 1000Mb/s MTU 9000 Ethernet under the usbc_blest MPTCP scheduler. Preserves an immutable 0.002 Gbps reverse-direction CLOSE-WAIT stall negative control (SHA-256 852c52839d1f616f8c6cd1414202ab1f18abb305e093a71621229e2314c4a388), documents SO_RCVBUF=4 MiB eliminating the stall across all 24/24 v2 physical runs (including unfixed usbc_blest_v1 at 3.416/2.217 Gbps), details the six scheduler defects plus standalone BTF ABI fix that restore active-active aggregation (4.322 Gbps combined USB-C+Ethernet), and separates physical hardware receipts from synthetic Linux netns TBF/NETEM evaluations."
+keywords:
+  - xhci-dbc
+  - usb-c-networking
+  - linux-kernel
+  - mptcp
+  - blest-scheduler
+  - xdp
+  - btf-abi
+  - bugzilla-222348
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "4.4 Gbps Bidirectional Over a Debug Port: In-Kernel USB-C xhci_dbc Networking, Heterogeneous MPTCP Scheduling (4.322 Gbps Combined), and a 0.002 Gbps Stall Investigation"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-20"
+  version: "1.0.0"
+references:
+  - type: software
+    title: "boylenet-usbc-net (commit b12ab0f7d6eb9852b3695fa8c1e6555a23572c42)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-usbc-net"
+    commit: "b12ab0f7d6eb9852b3695fa8c1e6555a23572c42"
+    license: GPL-2.0-only
+  - type: software
+    title: "boylenet-multipath (commit 9191eb05ee91747ef1234a475f3efaf2a2afd009)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/mcboyle/boylenet-multipath"
+    commit: "9191eb05ee91747ef1234a475f3efaf2a2afd009"
+    license: GPL-2.0-only

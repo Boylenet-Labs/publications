@@ -1,0 +1,74 @@
+{
+  "title": "Boylenet Labs Publications v1.0.0: Arrow Lake-S Triad, USB-C xhci_dbc & MPTCP, and Legacy Turing (sm_75) Systems Studies",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Boylenet Labs v1.0.0 publication archive bundling three verified empirical systems research articles with 54 SHA-256-checked deliverables, strict RFC 8259 JSON receipts/manifests, figures, citation metadata, and automated pytest verification suites: (01) Three Compute Engines, One Package — concurrent CPU, Arc Vulkan 1.4, and NPU 3720 execution plus OpenVINO numerical bugs on Arrow Lake-S (Boylenet-Labs/triad @ 31c281e490c632c8ba0216be8ab9b6e07a77e59f, Apache-2.0, 11/11 SHA256SUMS); (02) 4.4 Gbps Bidirectional Over a Debug Port — in-kernel Linux xhci_dbc L3 networking and heterogeneous MPTCP scheduling with preserved 0.002 Gbps stall negative control (mcboyle/boylenet-usbc-net @ b12ab0f7d6eb9852b3695fa8c1e6555a23572c42 and mcboyle/boylenet-multipath @ 9191eb05ee91747ef1234a475f3efaf2a2afd009, GPL-2.0-only per articles/02-usbc-multipath/LICENSE, 23/23 SHA256SUMS); and (03) Extracting Useful Computation from Legacy Turing (sm_75) Silicon — three-way kernel attribution, ExLlamaV3 dispatch boundaries, Humming ladder, SageAttention NO-GO roofline proof, and synthetic 25GbE RoCEv2 KV-slab transport (mcboyle/boylenet-turing @ da38d6222c5765f6c509d1daa2ede67fd46c9c7e, Apache-2.0, 20/20 SHA256SUMS). Also retains a held draft outline for ggml-org/llama.cpp#35331 pending external maintainer review; Fabric V2.1 article is pending live run completion.",
+  "keywords": [
+    "systems research",
+    "reproducibility",
+    "heterogeneous computing",
+    "Arrow Lake-S",
+    "Intel NPU 3720",
+    "xhci_dbc",
+    "MPTCP",
+    "NVIDIA Turing",
+    "sm_75",
+    "RoCEv2",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://boylenet-labs.github.io/",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/Boylenet-Labs/publications",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Boylenet-Labs/triad",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Boylenet-Labs/fabric",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-usbc-net",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-multipath",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-turing",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Mixed-license compilation notice: repository root, Article 01 (articles/01-arrow-lake-triad/), and Article 03 (articles/03-turing-sm75/) are licensed under Apache-2.0. Article 02 (articles/02-usbc-multipath/) is licensed under GPL-2.0-only per articles/02-usbc-multipath/LICENSE. All RAPL power values measure on-package Intel pkg/psys MSRs (not AC wall-meter watts), and synthetic netns/RoCEv2 experiments are explicitly separated from end-to-end physical serving in each article."
+}

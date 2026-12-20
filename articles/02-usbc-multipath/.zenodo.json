@@ -1,0 +1,55 @@
+{
+  "title": "4.4 Gbps Bidirectional Over a Debug Port: In-Kernel USB-C xhci_dbc Networking, Heterogeneous MPTCP Scheduling (4.322 Gbps Combined), and a 0.002 Gbps Stall Investigation",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-20",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "gpl-2.0-only",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible companion bundle for Boylenet Labs Publication #2 covering boylenet-usbc-net (in-kernel Linux xhci_dbc L3 networking, 4.379 Gbps bidirectional USB-C only, v5 CRC32C superframes + TSO, XDP DEVMAP_HASH transit, and Bugzilla #222348) and boylenet-multipath (usbc_blest MPTCP scheduler, preserved immutable 0.002 Gbps CLOSE-WAIT negative control, SO_RCVBUF=4 MiB stall elimination across all 24/24 v2 runs including unfixed usbc_blest_v1, six scheduler fixes plus BTF ABI verification yielding 4.322 Gbps combined USB-C+Ethernet active-active goodput, and physical vs synthetic netns validation). Pinned to boylenet-usbc-net b12ab0f7d6eb9852b3695fa8c1e6555a23572c42 and boylenet-multipath 9191eb05ee91747ef1234a475f3efaf2a2afd009.",
+  "keywords": [
+    "Linux kernel",
+    "xhci_dbc",
+    "USB-C networking",
+    "MPTCP",
+    "BLEST scheduler",
+    "XDP DEVMAP",
+    "BTF ABI",
+    "Bugzilla 222348",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-usbc-net",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/mcboyle/boylenet-multipath",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://bugzilla.kernel.org/show_bug.cgi?id=222348",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/multipath-tcp/mptcp_net-next",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Draft metadata staged locally prior to repository release tagging and Zenodo archiving. Source commits pinned to mcboyle/boylenet-usbc-net b12ab0f7d6eb9852b3695fa8c1e6555a23572c42 and mcboyle/boylenet-multipath 9191eb05ee91747ef1234a475f3efaf2a2afd009. Verbatim JSON receipts in receipts/ cover boylenet-multipath only; boylenet-usbc-net metrics come from published README.md and docs/benchmarks.md (median RTT unrecorded). AI-assisted drafting and verification disclosure is documented in ARTICLE.md."
+}

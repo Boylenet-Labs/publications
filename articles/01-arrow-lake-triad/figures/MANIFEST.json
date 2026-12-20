@@ -1,0 +1,37 @@
+{
+  "schema": "boylenet.labs.figure_manifest.v1",
+  "source_repository": "Boylenet-Labs/triad",
+  "source_url": "https://github.com/Boylenet-Labs/triad",
+  "source_commit": "31c281e490c632c8ba0216be8ab9b6e07a77e59f",
+  "copied_date_utc": "2026-12-20",
+  "figures": [
+    {
+      "filename": "triad_throughput_power.png",
+      "source_path": "charts/triad_throughput_power.png",
+      "bytes": 166660,
+      "sha256": "184d36b98b32ee67e30cb9bb66180584624e43dc686655d05a600041d83665a4",
+      "caption": "Single-node Arrow Lake-S (Core Ultra 5 235T) concurrent throughput (MiniLM-L6-v2 FP32 embeddings + qwen2.5-coder:0.5b Arc Vulkan 1.4 decode) and 12 s aligned on-package Intel RAPL pkg and psys power (not external wall meter)."
+    },
+    {
+      "filename": "triad_retention_and_additivity.png",
+      "source_path": "charts/triad_retention_and_additivity.png",
+      "bytes": 129724,
+      "sha256": "48ee0f029ef2d2a6f3c0dc6a843e8ea2ba21d6ccbb97fd9d6b7a86a0a2340639",
+      "caption": "Throughput retention relative to solo baselines for the orthogonal NPU+Arc pair and full Triad, alongside incremental Intel RAPL pkg power above the 12.21 W idle baseline."
+    },
+    {
+      "filename": "triad_3node_scaling.png",
+      "source_path": "charts/triad_3node_scaling.png",
+      "bytes": 166610,
+      "sha256": "695cb0b7a5a884544f79cc61c350e1a5e265de1e9c7dfe7dd08c623a97ef596b",
+      "caption": "Three-node counterbalanced Arrow Lake-S Triad scaling across NTP-aligned 32.0 s common windows (max chrony offset 0.0226 ms) with combined on-package Intel RAPL pkg and psys power (not external wall meter)."
+    },
+    {
+      "filename": "npu_40411_and_f16_matrix.png",
+      "source_path": "charts/npu_40411_and_f16_matrix.png",
+      "bytes": 157332,
+      "sha256": "4901b4ed08ec357827d87f50027689d2a35913249bcde8d85761ade4a0486239",
+      "caption": "OpenVINO 2026.4.1 correctness matrix reproducing openvino#40411 on Linux NPU 3720 compiler 524293 and unscaled int32 MatMul_quant accumulator overflow past IEEE FP16 max (+/-65,504) on GPU/CPU f16."
+    }
+  ]
+}
