@@ -1,0 +1,118 @@
+{
+  "schema": "boylenet.labs.receipt_manifest.v1",
+  "bundle": "articles/04-turing-512k-unbiased-kv",
+  "recorded_date_utc": "2026-12-25",
+  "primary_receipt_count": 8,
+  "companion_receipt_count": 1,
+  "total_receipt_files": 9,
+  "files": [
+    {
+      "experiment": "E36",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e36_validated_vs_e35_and_fp16_32k_receipt.json",
+      "bytes": 552906,
+      "sha256": "089063c7be4ea4cd6ccc7f2cf5d23b25dffbe542969dc93b5e10b7ac2b33a41c",
+      "canonical_receipt_sha256": "79d648061361d4a3f9891f9606065961a8fedf7f94a4aa541c99b36c46df258a",
+      "script_sha256": "ae8772bac77cddaddad244ed0a80555df37cff6ca34a0ea6c6a769153c415068",
+      "cuda_source_sha256": "ec5288c42f25fa4ff56eebb00fed6a1c9e506328ae6618cbce64c3c24413f264",
+      "status": "COMPLETE",
+      "description": "32K single-pass mma.m16n8k8 + ldmatrix INT8 KV attention (60/60 WIN, 13 zero-spill kernels)"
+    },
+    {
+      "experiment": "E37",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e37_fused_swiglu_qkv_vs_e36_32k_receipt.json",
+      "bytes": 507988,
+      "sha256": "e6c6e96873f1589a8a1184579d81fbd346e0877ea6606970610a02505bfcbe58",
+      "canonical_receipt_sha256": "ea5d48e21ad84dbc15c16468c49bc2981bb927416897be4456546d4fddf2ac1f",
+      "script_sha256": "90324c85561122aea5ecc0c8cb4d1d991f8a299c88871a0c190f58ee659c15c9",
+      "cuda_source_sha256": "0248c5fdc2561573ceeb86b5098730f51a19b106a38d637adf467f63af0c86e7",
+      "status": "COMPLETE",
+      "description": "32K zero-shift lop3.b32 W4A16 SwiGLU + QKV fusion (90/90 WIN, 26 zero-spill kernels)"
+    },
+    {
+      "experiment": "E38",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e38_fused_rmsnorm_e37_and_64k_receipt.json",
+      "bytes": 591292,
+      "sha256": "17005f5ad3d2aa9c800861ee915d3ed31bdba0b7f8bd03ff690c4601ab460eff",
+      "canonical_receipt_sha256": "af9b8ab0533fa2403c7e84491df0254939d22a5c95dee5683fb8d56e22a52856",
+      "script_sha256": "cde3a09b1100c45978eeb48de1c7809060fbf5d620004f1b706795b0fc270d41",
+      "cuda_source_sha256": "069948c2fd47d6c6a0e2e5de1a24cf397df33113b887ac12bf57b79bcf94ff8a",
+      "status": "COMPLETE",
+      "description": "32K/64K fused vs standalone vectorized RMSNorm parity disconfirmation (30/30 TIE vs E37, 39 zero-spill kernels)"
+    },
+    {
+      "experiment": "E39",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e39_fwht_int4_kv_and_128k_t4_receipt.json",
+      "bytes": 1585400,
+      "sha256": "fcc8df6e9ba65f07eac5676ae8ac7ebc6d22d8c2a5031c31beff67b128b06f79",
+      "canonical_receipt_sha256": "7de4ddff99f030c10e3f2437c6145578c8d796b713d925555449c466832b7b6d",
+      "script_sha256": "f6f73b1a1861d5630d29a7a3063fcb0c2c49556804edf1781a140d467c0510d4",
+      "cuda_source_sha256": "7401224cb790b7c2a3ccf24d8c9e21eec81ec18a1826f9a24b391a3d897674b5",
+      "status": "COMPLETE",
+      "description": "32K/64K/128K SignFWHT128 asymmetric INT4 KV with zero-overhead zero-point folding (58/60 lat WIN vs INT8, 46 zero-spill kernels)"
+    },
+    {
+      "experiment": "E40",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e40_optimal_kv_and_256k_t4_receipt.json",
+      "bytes": 1596467,
+      "sha256": "68399029678a13b96565d8c10ad5d2423b024133516f32caa05cb825f6b30034",
+      "canonical_receipt_sha256": "7978057630fc16973a46d4a056ae74d14ef49ce6115e4064184d7d100474d464",
+      "script_sha256": "0464b280dc4e1e43c3a4f23be449cb719c8e02a9ec99f41d68dc7f17c706aa51",
+      "cuda_source_sha256": "c5245df9fc7c2c935dd647ac8ad6c8530ed6a84774d543cd52d148957abaadbd",
+      "status": "COMPLETE",
+      "description": "64K/128K/256K 4+2 lop3.b32 K4V6 vs warp-shuffle Lloyd-Max LUT slowdown + live 32L 256K proof (58/60 lat WIN, 61 zero-spill kernels)"
+    },
+    {
+      "experiment": "E41",
+      "role": "primary_kernel_receipt",
+      "local_path": "receipts/e41_sub3bit_kv_and_512k_t4_receipt.json",
+      "bytes": 1604182,
+      "sha256": "c3c51dba983d59c7b3e25669216b62443b7ad59e641125e2693d2a7eb44ef58d",
+      "canonical_receipt_sha256": "a24b63e6d0f3813c8b230c251c70385a8989f5afe4be79829de84f583f5b4906",
+      "script_sha256": "a193d0bcaf1427f0fa77a38af33a941dffbf8e835a040de293e1518980c3a38c",
+      "cuda_source_sha256": "1bb99856d47366932f99893f99d8fd9dc3c81caa916a2403faf89f3ff8d35db6",
+      "status": "COMPLETE",
+      "description": "128K/256K/512K 2+1 lop3.b32 K2V3 & K2V2 sub-3-bit kernels + live 32L 512K residency proof (120/120 lat WIN, 42/120 energy WIN, 65 zero-spill kernels)"
+    },
+    {
+      "experiment": "E42",
+      "role": "companion_cuda_mem_get_info_receipt",
+      "local_path": "receipts/e42_1bit_unbiased_1m_t4_receipt.json",
+      "bytes": 108337,
+      "sha256": "20ccfb623cb3db46a886aa067ce461e3e7bf266696967d1ec4be62286ae7d328",
+      "canonical_receipt_sha256": "1a14b3ad7ed6e2a469b0ebf59c30475c8ee0ec33cf33d8d62fd2b738cb32e79b",
+      "script_sha256": "972424b02447bfa60166d41395769eb0db4806caece62c3aba882fde3b273692",
+      "cuda_source_sha256": "a16b53f3ee5d68d8d189f1b96e3be2e954e20484c3ce8af0ac19d0a029dfcfa6",
+      "status": "OK",
+      "description": "Separate same-driver (580.82.07) Tesla T4 session verifying 6/6 identical cudaMemGetInfo 14,912.7 MiB readings and exact NVML/CUDA active-load free-memory parity (939.8 & 709.8 MiB) cited in Table 6 and Section 7.1"
+    },
+    {
+      "experiment": "E43",
+      "role": "primary_real_llm_receipt",
+      "local_path": "receipts/e43_real_llm_kv_validation_t4_receipt.json",
+      "bytes": 233094,
+      "sha256": "7569af0ee77f47d8c214100cdf8882cb23ffa8ce5f73ebacd2bea6d221256279",
+      "canonical_receipt_sha256": "c6ee7824975be9135f47d41434f2475684741260adffc0311f97a8a4696b555d",
+      "script_sha256": "5ecbb8abd68c369c8fec0886cffefbe52e6a37300215939da629a3ca3b3a72fb",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "25-arm Qwen2.5-1.5B-Instruct real-LLM diagnostic sweep: Layer-0 k_proj.bias (norm 821.164, 41.72x inflation) & 14.0 KiB/seq softmax-invariant K-mu_k fix, kurtosis Gaussianization, 2K/4K PPL, 20-trial NIAH"
+    },
+    {
+      "experiment": "E43b",
+      "role": "primary_real_llm_receipt",
+      "local_path": "receipts/e43b_real_llm_ablation_ci_t4_receipt.json",
+      "bytes": 251498,
+      "sha256": "794a062096fae19e706506f1af8f72f1728614a7463d099f2bbd195b3730991a",
+      "canonical_receipt_sha256": "0016c4554c24cc83eee3297eaa8b5d04a11dc4aa75f8aefbe918583aaa003a36",
+      "script_sha256": "4ac6b73da3e13bae6873eff236ad75b9d8f85e6f58be58136df7f98a11dc1893",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "18-arm Qwen2.5-1.5B-Instruct 16-window WikiText-2 PPL (4,096 eval tokens, 10k paired bootstrap CIs), 100-trial 4K/8K passkey NIAH (95% Wilson CIs & exact McNemar), and 20-seed fixed-FP16-V alignment sweep"
+    }
+  ]
+}

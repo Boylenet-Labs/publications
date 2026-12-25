@@ -1,0 +1,44 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Pub #4 Companion Bundle: Zero-Spill Sub-3-Bit KV Attention Kernels for Turing GPUs (512K Residency, Real-LLM Evaluation, and Unbiased Inner-Product Key Scaling)"
+message: "If you cite this research article, its frozen Tesla T4 receipts, or its automated verification suite, please use preferred-citation below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-25"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/Boylenet-Labs/publications"
+url: "https://github.com/Boylenet-Labs/publications/tree/main/articles/04-turing-512k-unbiased-kv"
+abstract: "Reproducible research bundle pairing real-LLM PyTorch simulation on Qwen2.5-1.5B-Instruct (<= 8K context, 16 WikiText-2 windows, 100 paired NIAH trials per arm, 20-seed fixed-FP16-V alignment sweep) with 65/65 zero-register-spill NVIDIA Turing (sm_75, 70 W Tesla T4) PTX kernels spanning 32K to physical 32-layer 512K residency across 9 frozen self-sealed JSON receipts (8 primary E36-E41/E43/E43b receipts plus companion session E42 verifying 6/6 cudaMemGetInfo 14,912.7 MiB readings on driver 580.82.07). Establishes five empirical real-LLM boundaries for rotated unbiased inner-product (UIP) key scaling (Layer-0 k_proj.bias catastrophe and 14.0 KiB/seq softmax-invariant K - mu_k fix, 4.50x format-matched 4-bit rotation Delta-NLL reduction, fixed-constant MMSE x 1.1348 capturing 97.1%-100.2% of 2-bit WikiText-2 PPL gain alongside the exact 1/rho isotropic RMS crossover law, byte-iso 84 B/kv K3V2 vs K2V3 KL and PPL tradeoffs, and the 1-bit K1V1 noise floor), reports 120/120 latency wins (42/120 NVML energy wins, 78/120 ties) with K2V3/K2V2 physical 32-layer 512K residency, retains two negative silicon results (30/30 RMSNorm parity; 0.9833x warp-shuffle Lloyd-Max LUT slowdown), and discloses the remaining kernel-vs-simulation gap (K - mu_k and s4r64 not yet integrated into the CUDA kernels)."
+keywords:
+  - turing
+  - sm_75
+  - tesla-t4
+  - kv-cache
+  - quantization
+  - unbiased-inner-product
+  - hadamard-rotation
+  - ptx
+  - long-context
+  - 512k-context
+  - qwen2-5
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "Zero-Spill Sub-3-Bit KV Attention Kernels for Turing GPUs: 512K Residency, Real-LLM Evaluation, and the Limits of Unbiased Inner-Product Key Scaling"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-25"
+  version: "1.0.0"
+  url: "https://github.com/Boylenet-Labs/publications/tree/main/articles/04-turing-512k-unbiased-kv"
