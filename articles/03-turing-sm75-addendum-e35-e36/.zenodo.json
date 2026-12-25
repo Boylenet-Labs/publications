@@ -1,0 +1,49 @@
+{
+  "title": "Publication #3 Technical Addendum: Validated 32K Turing (sm_75) Decode Attention (E35 vs Corrected E34) and Unbenchmarked E36-INT8 Single-Pass PTX Design",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-25",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Technical addendum to Boylenet Labs Publication #3 separating verified live Tesla T4 (sm_75, 70 W power-capped) 32,768-context measurements for E35 vs corrected same-process E34 (1.185x-1.211x raw wall-time attention speedup, 1.055x-1.137x raw layer speedup, 16.73%-19.27% attention and 5.78%-13.39% layer NVML board-energy reduction, 24/24 M>=2 wins, cos>=0.999976 attention / 0.996379 layer, with explicit 70 W 0x4 power-cap, M=16 shared-FP16 refutation, and performance-only archived E34 qualifications) from an explicitly unbenchmarked, design-only E36-INT8 single-pass PTX mma.sync.m16n8k8 + ldmatrix architecture hypothesis.",
+  "keywords": [
+    "NVIDIA Turing",
+    "sm_75",
+    "Tesla T4",
+    "KV cache",
+    "INT8 quantization",
+    "Hadamard transform",
+    "PTX",
+    "roofline analysis",
+    "reproducibility",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://boylenet-labs.github.io/",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://github.com/Boylenet-Labs/publications",
+      "relation": "isPartOf",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://github.com/Boylenet-Labs/turing",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "notes": "Part I reports verified live Tesla T4 measurements backed by bundled strict RFC 8259 receipt e35_validated_vs_e34_32k_receipt.json (file SHA-256 b7bb766a37bf85c65d8c0512dac82f0d4236b251e51044e6c4326501c22bd337). Part II (E36-INT8) is explicitly an unbenchmarked, pre-measurement design hypothesis with zero live silicon runs."
+}
