@@ -1,0 +1,54 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Publication #3 Technical Addendum: Validated 32K Turing (sm_75) Decode Attention (E35 vs Corrected E34) and Unbenchmarked E36-INT8 Single-Pass PTX Design"
+message: "If you cite this addendum or its verified Tesla T4 receipt bundle, please use preferred-citation below."
+type: dataset
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-25"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/Boylenet-Labs/publications"
+url: "https://boylenet-labs.github.io/"
+abstract: "Technical addendum to Boylenet Labs Publication #3 presenting (Part I) verified live Tesla T4 (sm_75, 70 W power-capped) 32,768-context multi-token decode measurements comparing E35 against corrected same-process E34 (1.185x-1.211x raw wall-time attention speedup, 1.055x-1.137x raw layer speedup, 16.73%-19.27% attention and 5.78%-13.39% layer board-energy reduction, 24/24 M>=2 wins, cos>=0.999976 attention and 0.996379 layer) with full independent audit qualifications (70 W 0x4 power-cap throttling making clock-adjusted ratios secondary estimates, M=16 shared-FP16 superiority refuting universal FP16 dominance, and archived E34 layer results remaining performance-only), and (Part II) an explicitly unbenchmarked, design-only E36-INT8 single-pass PTX mma.sync.m16n8k8 + ldmatrix architecture hypothesis addressing M=8..16 KV re-read and SMEM scratchpad bottlenecks."
+keywords:
+  - nvidia-turing
+  - sm_75
+  - tesla-t4
+  - kv-cache
+  - int8-quantization
+  - hadamard-transform
+  - ptx
+  - mma-sync
+  - roofline-analysis
+  - reproducibility
+  - boylenet-labs
+preferred-citation:
+  type: report
+  title: "Publication #3 Technical Addendum: Validated 32K Turing (sm_75) Decode Attention (E35 vs Corrected E34) and Unbenchmarked E36-INT8 Single-Pass PTX Design"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-25"
+  version: "1.0.0"
+  url: "https://github.com/Boylenet-Labs/publications"
+references:
+  - type: software
+    title: "boylenet-turing (Article 03 pinned baseline source, commit da38d6222c5765f6c509d1daa2ede67fd46c9c7e)"
+    authors:
+      - family-names: Boyle
+        given-names: Matthew
+        email: 132790785+mcboyle@users.noreply.github.com
+        affiliation: "Boylenet Labs"
+    repository-code: "https://github.com/Boylenet-Labs/turing"
+    commit: "da38d6222c5765f6c509d1daa2ede67fd46c9c7e"
+    license: Apache-2.0

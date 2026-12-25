@@ -20,6 +20,12 @@ All three articles in this release include immutable `SHA256SUMS` manifests (`11
 - **Article 02 ([`articles/02-usbc-multipath/`](articles/02-usbc-multipath/ARTICLE.md))** — In-kernel Linux `xhci_dbc` L3 networking (`4.379 Gbps` bidirectional debug-port aggregate, `65 µs` min RTT, Bugzilla `#222348`) paired with `1000Mb/s` `MTU 9000` Ethernet under the `usbc_blest` MPTCP scheduler (`4.322 Gbps` combined active-active). Preserves the immutable `0.002 Gbps` `CLOSE-WAIT` stall negative control (`SHA-256 852c5283...`), documents `SO_RCVBUF=4 MiB` stall elimination across all `24/24` v2 physical runs, and separates physical hardware receipts from synthetic `netns` evaluations. Distributed under `GPL-2.0-only` per [`articles/02-usbc-multipath/LICENSE`](articles/02-usbc-multipath/LICENSE).
 - **Article 03 ([`articles/03-turing-sm75/`](articles/03-turing-sm75/ARTICLE.md))** — Empirical study of Tesla T4 (`70 W`) and GeForce RTX 2080 Ti (`250 W`) `sm_75` silicon covering three-way FlashAttention-Turing attribution, 72-shape ExLlamaV3 `hgemm_f16acc` crossover boundaries, Humming precision ladder and cubin-patch regression, static Amdahl roofline `NO-GO` proof for SageAttention INT8, inline-PTX `qsa_sm75_tc`, synthetic 25GbE RoCEv2 KV-slab transport (separated from end-to-end serving), KV-codec `ΔPPL` trade-offs, and companion Arrow Lake RAPL edge measurements. Note: raw source receipts (`52` JSON + `1` TXT) reside in the pinned `boylenet-turing` repository; standalone verification checks manifests, figures, checksums, citation schemas, and article consistency, and verifies raw receipts whenever `BOYLENET_TURING_REPO` is provided.
 
+## Technical Notes & Addenda
+
+| Addendum | Bundle Path | License | Scope & Epistemic Status | Checksums & Tests |
+| --- | --- | --- | --- | --- |
+| **Article 03 Addendum (`E35` / `E36`)** | [`articles/03-turing-sm75-addendum-e35-e36/`](articles/03-turing-sm75-addendum-e35-e36/ADDENDUM.md) | `Apache-2.0` | **Part I (Live T4 Silicon):** `E35` vs corrected `E34` at `32K` (`1.185×–1.211×` raw wall attn, `1.055×–1.137×` raw wall layer, `16.7%–19.3%` / `5.8%–13.4%` board energy saved, `24/24` `M >= 2` wins, full `70 W` `0x4` power-cap & `M = 16` shared-FP16 loss qualifications). **Part II (`UNBENCHMARKED / DESIGN ONLY`):** `E36-INT8` single-pass PTX `mma.sync.m16n8k8` + `ldmatrix` theoretical roofline design. | `6/6` `SHA256SUMS`, `4` tests (`tests/test_turing_sm75_e35_e36_addendum.py`) |
+
 ## Upcoming & Held Drafts
 
 - **Fabric V2.1 paper** — **Pending live run completion.** Companion source repository: [`Boylenet-Labs/fabric`](https://github.com/Boylenet-Labs/fabric).
@@ -44,10 +50,11 @@ All three articles in this release include immutable `SHA256SUMS` manifests (`11
 Every pull request and push to `main` runs [`.github/workflows/ci.yml`](.github/workflows/ci.yml) using SHA-pinned GitHub Actions:
 
 ```bash
-# 1. Verify all 54 SHA-256 checksums across the 3 immutable article bundles
+# 1. Verify all 54 SHA-256 checksums across the 3 immutable article bundles + 6 addendum checksums
 (cd articles/01-arrow-lake-triad && sha256sum -c SHA256SUMS)   # 11/11 OK
 (cd articles/02-usbc-multipath && sha256sum -c SHA256SUMS)      # 23/23 OK
 (cd articles/03-turing-sm75 && sha256sum -c SHA256SUMS)         # 20/20 OK
+(cd articles/03-turing-sm75-addendum-e35-e36 && sha256sum -c SHA256SUMS)  # 6/6 OK
 
 # 2. Run all 3 consistency, citation-schema, checksum, and OPSEC suites
 pytest -v

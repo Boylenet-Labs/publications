@@ -1,0 +1,22 @@
+{
+  "schema": "boylenet.labs.receipt_manifest.v1",
+  "bundle": "articles/03-turing-sm75-addendum-e35-e36",
+  "companion_article": "articles/03-turing-sm75",
+  "recorded_date_utc": "2026-12-25",
+  "files": [
+    {
+      "local_path": "receipts/e35_validated_vs_e34_32k_receipt.json",
+      "experiment_id": "SILICON-E35-VALIDATED-VS-E34-32K-M1-TO-M16",
+      "schema_version": "boylenet.silicon.e35.validated_vs_e34_32k.v1",
+      "simulation_only": false,
+      "verdict": "E35_BEATS_E34",
+      "bytes": 309746,
+      "sha256": "b7bb766a37bf85c65d8c0512dac82f0d4236b251e51044e6c4326501c22bd337",
+      "canonical_receipt_sha256": "3d41828b60db034ccb68e39bbbe4526a8d6afc47f3d7d2f5cf38f0fb4386b01f",
+      "script_sha256": "f3556d06f5b82463fd8653e7acfb8185d12b8aaa48bbab616c4b98e35c24e379",
+      "cuda_source_sha256": "b2e266f5da4a82a09fd052c3d89ab5c20c42e0b8db76b3b58ae617fcfc1dc1db",
+      "archived_e34_receipt_sha256": "a6736e0906af32026588650fe49d936a2ffa569b37aa9d243bf5378f14ec6083",
+      "archived_e33_receipt_sha256": "2e13a8f4c8336f102bd0e4de437797d5e48511dc6d5e181af40bc6fd492da02a"
+    }
+  ]
+}
