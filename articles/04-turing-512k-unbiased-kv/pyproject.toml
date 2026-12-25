@@ -1,0 +1,22 @@
+[project]
+name = "boylenet-pub04-turing-512k-unbiased-kv"
+version = "1.0.0"
+description = "Reproducible companion bundle for Boylenet Labs Publication #4: Zero-Spill Sub-3-Bit KV Attention Kernels for Turing GPUs (512K Residency, Real-LLM Evaluation, and the Limits of Unbiased Inner-Product Key Scaling)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Matthew Boyle", email = "132790785+mcboyle@users.noreply.github.com" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

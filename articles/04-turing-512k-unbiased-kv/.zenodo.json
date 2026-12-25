@@ -1,0 +1,86 @@
+{
+  "title": "Zero-Spill Sub-3-Bit KV Attention Kernels for Turing GPUs: 512K Residency, Real-LLM Evaluation, and the Limits of Unbiased Inner-Product Key Scaling",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-25",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible research archive for Boylenet Labs Publication #4 pairing real-LLM PyTorch evaluation on Qwen2.5-1.5B-Instruct (<= 8K context, 16 WikiText-2 windows / 4,096 eval tokens, 100 paired NIAH trials per arm, 20-seed fixed-V alignment sweep) with 65/65 zero-register-spill NVIDIA Turing (sm_75, 70 W Tesla T4) PTX kernels scaling to physical 32-layer 512K residency (explicitly distinguishing projected 32L (1 layer x 32) throughput: K2V3 8.57 tok/s (M=1) / 65.60 tok/s (M=16), K2V2 9.51 / 68.21 tok/s; vs. live 32L synthetic-residency throughput: K2V3 9.35 / 72.49 tok/s in 14,786.2 MiB NVML, K2V2 10.20 / 79.84 tok/s in 12,746.2 MiB NVML). Bundles ARTICLE.md, 9 frozen self-sealed live-T4 JSON receipts (8 primary E36-E41, E43, E43b receipts plus companion session E42 confirming 6/6 identical 14,912.7 MiB cudaMemGetInfo readings on driver 580.82.07), receipts/MANIFEST.json, the stdlib-only claim verifier scripts/verify_paper_claims_v4.py (2,540 checks including 24/24 fail-closed negative mutation self-tests), BibTeX/CFF 1.2.0 metadata, SHA256SUMS, and automated pytest consistency & OPSEC verification. Explicitly preserves two negative silicon results (30/30 RMSNorm parity; 0.9833x warp-shuffle Lloyd-Max LUT slowdown), the 1-bit K1V1 noise floor, NVML energy ties (42/120 wins, 78/120 ties), untied FP16 embedding budgets (2,004.0 MiB), and the kernel-vs-simulation gap (K - mu_k and s4r64 not yet integrated into the E39-E41 CUDA kernels).",
+  "keywords": [
+    "NVIDIA Turing",
+    "sm_75",
+    "Tesla T4",
+    "KV-cache quantization",
+    "unbiased inner-product scaling",
+    "Walsh-Hadamard transform",
+    "zero-spill PTX kernels",
+    "512K long-context decoding",
+    "Qwen2.5-1.5B-Instruct",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Boylenet-Labs/publications",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2108.08842",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.12497",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.31519",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2504.19874",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2402.02750",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2401.18079",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2412.15115",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2407.21783",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Version 1.0.0 publication bundle for Boylenet-Labs/publications. Contains all 8 primary frozen live-T4 receipts (E36-E41, E43, E43b) plus companion session receipt E42 (verifying 6/6 cudaMemGetInfo 14,912.7 MiB readings on driver 580.82.07). Real-LLM quality results are bounded to <= 8K context on Qwen2.5-1.5B-Instruct under bit-exact PyTorch simulate-pack/unpack with K - mu_k and s4r64; the compiled E39-E41 CUDA kernels do not yet integrate K - mu_k or s4r64."
+}
