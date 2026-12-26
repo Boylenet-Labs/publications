@@ -1,0 +1,500 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{xcolor}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue!60!black,
+  citecolor=blue!60!black,
+  urlcolor=blue!60!black
+}
+
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+
+\title{\textbf{Single-$L_2$-Norm 1-Bit and Asymmetric Sub-3-Bit KV-Cache Compression on Turing \texttt{sm\_75}: Eliminating the Division Singularity Across 1M-Token Residency and Real LLMs}}
+
+\author{
+  Matthew Boyle \\
+  Boylenet Labs \\
+  \texttt{https://github.com/Boylenet-Labs/publications}
+}
+
+\date{December 25, 2026 \\ \small Version 1.0.0 --- Reproducible Archive with 11 Verbatim Self-Sealed Live Tesla T4 Receipts (\texttt{E42}--\texttt{E50})}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Long-context autoregressive decoding on legacy 16\,GiB NVIDIA Turing (\texttt{sm\_75}, 70\,W Tesla T4; 15,360.0\,MiB NVML / 14,912.7\,MiB \texttt{cudaMemGetInfo} usable GDDR6 on driver \texttt{580.82.07}) requires compressing a 64.0\,GiB (512K) to 128.0\,GiB (1M) FP16 key-value (KV) cache into $<11$\,GiB while preserving attention fidelity and zero register spills. Extending our prior Turing 512K study~\cite{boyle_pub04_turing_512k_2026}, we synthesize an 11-receipt live-Tesla-T4 experimental campaign (\texttt{E42}--\texttt{E50}) across four real large language models (\texttt{Qwen2.5-1.5B-Instruct}, \texttt{Qwen2.5-3B-Instruct}~\cite{qwen2024qwen25}, \texttt{Llama-3.2-3B-Instruct}, and \texttt{Llama-3.2-1B-Instruct}~\cite{grattafiori2024llama3}) and compiled zero-spill \texttt{sm\_75} CUDA kernels. First, a $2\times 2$ architectural factorial (\texttt{E43}--\texttt{E46}) proves that key mean-centering ($K - \mu_k$) eliminates Layer-0 \texttt{k\_proj.bias} catastrophe (\texttt{Qwen2.5-1.5B} norm $821.164$, $41.72\times$ inflation; 4K logit KL cut $85.46\times$--$377.10\times$; \texttt{Qwen2.5-3B} $87.84\times$--$137.69\times$), that asymmetric 3-bit-key / 2-bit-value (\texttt{K3V2}) strictly outperforms byte-isomorphic \texttt{K2V3} across all four models ($1.54\times$--$3.14\times$ lower UIP logit KL, $2.34\times$--$3.29\times$ lower MMSE KL), and that naive 1-bit unbiased inner-product scaling ($s_{\mathrm{uip\_raw}} = \|x\|_2^2 / \|x\|_1$) suffers a severe collapse on $D=64$ \texttt{Llama-3.2-1B} (WikiText-2 PPL $115.965$ in \texttt{E46} / $115.754$ in \texttt{E48} vs.\ MMSE $19.579$ / $19.583$). Second, compiling \texttt{K3V2} (\texttt{84 B/kv}) into \texttt{sm\_75} PTX (\texttt{E47}) yields a double victory: $50/50$ PTXAS and $40/40$ runtime zero-spill kernels, $+1.55\%$--$+5.45\%$ faster latency across $16/16$ paired ABBA conditions ($32\text{K}$--$512\text{K}$; post-$62^\circ\text{C}$ burn-in, $63$--$81^\circ\text{C}$ matched within $\le 1^\circ\text{C}$ per pair), $3.72\times$ (\texttt{s0r0}) and $4.37\times$ (\texttt{s4r64}) lower Softmax KL on $40/40$ real \texttt{Qwen2.5-1.5B} 4K layer-window states (exact \texttt{K3}/\texttt{V2} integer packing with $0$ bit errors; aggregate kernel-vs-dequantized FP32 cosine $1.0000000$, \texttt{max\_abs\_err} $7.83\times 10^{-5}$ to $1.27\times 10^{-3}$), and live 32-layer 512K full-layer transformer decode (attention + W4 projections) over synthetic residency in $14,784.2 / 15,360.0$\,MiB NVML ($7.80$\,tok/s $M=1$, $69.33$\,tok/s shared-prefix / speculative-tree $M=16$ reading one single shared $10.5$\,GiB KV cache, not $16$ independent sequences; projected 32L (1 layer $\times 32$): $8.11$ / $69.57$\,tok/s; untied $2,004.0$\,MiB FP16 embeddings excluded). Third, we derive and validate the closed-form orthogonal logit-noise phase-transition law $\sigma_\perp = \sqrt{\pi/2 - 1}\, q_{\mathrm{rms}}\, k_{\mathrm{mc,rms}}$ ($97.50\%$--$99.37\%$ empirical match across three models in \texttt{E48}), falsify naive deterministic-constant scaling ($s_{\mathrm{uip\_det}} = (\pi/2) s_{\mathrm{l2}}$, which worsens \texttt{Llama-3.2-1B} PPL to $120.145$), and prove that Single-$L_2$-Norm scaling $s_{\mathrm{cn}}(\gamma) = \gamma\sqrt{\pi/2}\,\|k_{\mathrm{mc}}\|_2 / \sqrt{D}$ is second-order equivalent to AM-GM empirical-Bayes scaling $s_{\mathrm{eb50}}$ via exact first-order derivative cancellation at $\hat{\rho} = \rho$. Across \texttt{E49} and \texttt{E49b}, $s_{\mathrm{cn}}$ exhibits $0/252$ discordant NIAH trials versus $s_{\mathrm{eb50}}$ across three $D=128$ models, follows a monotonic $\gamma^*(\sigma_\perp)$ law, and on \texttt{Qwen2.5-3B} lifts 1-bit NIAH $1.71\times$ with \texttt{eb50\_g95} ($14/52 = 26.92\% \to 24/52 = 46.15\%$, exact McNemar $p=0.00635$) and $1.57\times$ with measured $s_{\mathrm{cn}}$ (\texttt{cn\_g90}: $22/52 = 42.31\%$, exact McNemar $p=0.0386$; \texttt{cn\_g95} was not evaluated on \texttt{Qwen2.5-3B} NIAH/PPL in \texttt{E49}, only \texttt{E49} geometry), while on \texttt{Llama-3.2-3B} full $N=60$ NIAH is preserved within noise at $\gamma=0.95$ ($48/60$ vs.\ $50/60$, $p=0.6875$) alongside a $-0.431$ PPL improvement. Fourth, compiling $s_{\mathrm{cn}}$ into \texttt{sm\_75} CUDA (\texttt{E50}) on \texttt{E42}'s exact $36\,\text{B/kv}$ layout ($19/19$ zero-spill kernels) removes $104$ SASS instructions ($-21.7\%$ K+V, $-31.0\%$ K-only) and eliminates both FP32 \texttt{RCP} divisions ($2 \to 0$), wins $29/30$ K+V and $30/30$ K-only paired ABBA pack blocks, suppresses adversarial 1-sparse scale blowup by $10.03\times$, achieves $3.92\times$ faster like-for-like 32-layer 1M-token KV-attention decode (32L W4 weights resident) than \texttt{E42} under shared-prefix / speculative-tree $M=16$ decoding reading one single shared $9.6637$\,GB KV cache ($37.72$\,tok/s live 32L synthetic residency in $13,880.2 / 15,360.0$\,MiB NVML; projected 32L (1 layer $\times 32$): $37.75$\,tok/s; $M=1$: $4.74$ live / $4.86$\,tok/s projected; untied FP16 embeddings excluded vs.\ \texttt{E42}'s $532.31$\,MiB W4 embeddings in $14,420.2$\,MiB NVML), matches Python bit-reference to minimum cosine $0.99999803$ across all $64$ real layers of \texttt{Qwen2.5-1.5B} and \texttt{Qwen2.5-3B}, and rescues end-to-end compiled-kernel 4K WikiText-2 PPL via $\gamma=0.90$ damping (\texttt{cn\_g90}) by $-9.11$ (\texttt{Qwen2.5-1.5B}: $23.4578 \to 14.3453$) and $-3.61$ (\texttt{Qwen2.5-3B}: $15.3740 \to 11.7608$) across $8/8$ windows each ($p < 0.0002$; undamped \texttt{cn\_g100}: $-1.01$ and $-0.22$, $5/8$ wins each).
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Serving million-token contexts on widely deployed 16\,GiB legacy GPUs such as the 70\,W NVIDIA Tesla T4 (\texttt{sm\_75}) is strictly memory-capacity and bandwidth bound. For a 32-layer Llama-3-8B grouped-query attention (GQA) geometry ($H_q = 32$, $H_{\mathrm{kv}} = 8$, $D = 128$)~\cite{grattafiori2024llama3}, an uncompressed FP16 KV cache requires $512\,\text{B/kv}$, consuming $64.0$\,GiB at $L=524{,}288$ ($512\text{K}$) and $128.0$\,GiB at $L=1{,}048{,}576$ ($1\text{M}$)---exceeding a single T4's $15,360.0$\,MiB ($15.00$\,GiB) NVML total by $4.3\times$--$8.5\times$ ($4.4\times$--$8.8\times$ relative to its $14,912.7$\,MiB / $14.56$\,GiB \texttt{cudaMemGetInfo} usable pool). Prior KV compression approaches combine outlier-aware quantization~\cite{liu2024kivi,hooper2024kvquant}, attention-sink preservation~\cite{xiao2024streamingllm}, fast fused attention tiling~\cite{dao2024flashattention2}, and random orthogonal or Walsh--Hadamard rotations paired with unbiased inner-product (UIP) estimators from distributed mean estimation and vector search~\cite{vargaftik2022eden,gao2024rabitq,zandieh2025qjl,zandieh2025turboquant,li2026rabitqcache}.
+
+In our companion Publication~\#4~\cite{boyle_pub04_turing_512k_2026} (\texttt{E36}--\texttt{E41}, \texttt{E43}, \texttt{E43b}), we established zero-spill \texttt{sm\_75} kernels up to $512\text{K}$ (\texttt{K2V3} at $84\,\text{B/kv}$ and \texttt{K2V2} at $68\,\text{B/kv}$), identified the Layer-0 \texttt{k\_proj.bias} catastrophe on \texttt{Qwen2.5-1.5B-Instruct} and its exact softmax-invariant $K-\mu_k$ cure, and exposed two open anomalies: (i) at $84\,\text{B/kv}$, asymmetric \texttt{K3V2} halved logit KL relative to \texttt{K2V3} in simulation, yet lacked a compiled zero-spill Turing kernel; and (ii) at 1-bit (\texttt{K1V1}, $36\,\text{B/kv}$), standard $L_2$-optimal MMSE scaling collapsed needle-in-a-haystack (NIAH) retrieval to $0\%$, whereas naive UIP scaling ($s_{\mathrm{uip\_raw}} = \|x\|_2^2 / \|x\|_1$) suffered severe perplexity degradation on \texttt{Qwen2.5-1.5B} ($14.095$ vs.\ MMSE $12.497$).
+
+This paper closes both problems theoretically and in compiled Turing silicon across an 11-receipt live-T4 campaign (\texttt{E42}--\texttt{E50}). Our five concrete contributions are:
+\begin{enumerate}
+  \item \textbf{Multi-Model $2\times 2$ Architectural Factorial (\texttt{E43}--\texttt{E46}):} Across four real LLMs spanning key-bias presence (\texttt{Qwen2.5} vs.\ \texttt{Llama-3.2}) and head dimension ($D=128$ vs.\ $D=64$), we prove that $K-\mu_k$ is essential for biased models and beneficial even for bias-free models, that \texttt{K3V2} dominates byte-iso \texttt{K2V3} across all four models, and that $D=64$ triggers a catastrophic $115.965$-PPL collapse under 1-bit $s_{\mathrm{uip\_raw}}$.
+  \item \textbf{Compiled \texttt{sm\_75} \texttt{K3V2} $512\text{K}$ Double Victory (\texttt{E47}):} We build a $50/50$ PTXAS and $40/40$ runtime zero-spill \texttt{K3V2} kernel at $84\,\text{B/kv}$ that beats byte-iso \texttt{K2V3} in $16/16$ paired ABBA speed conditions ($+1.55\%$--$+5.45\%$; post-$62^\circ\text{C}$ burn-in, $63$--$81^\circ\text{C}$ matched within $\le 1^\circ\text{C}$ per pair), cuts Softmax KL $3.72\times$--$4.37\times$ across $40/40$ real \texttt{Qwen2.5-1.5B} 4K states, and executes live 32-layer $512\text{K}$ full-layer transformer decode over synthetic residency in $14,784.2$\,MiB NVML ($69.33$\,tok/s at shared-prefix / speculative-tree $M=16$ reading one single shared $10.5$\,GiB KV cache).
+  \item \textbf{Closed-Form $\sigma_\perp$ Phase-Transition Law and Falsification of Naive \texttt{uip\_det} (\texttt{E48}):} We prove that post-rotation 1-bit orthogonal logit noise obeys $\sigma_\perp = \sqrt{\pi/2 - 1}\,q_{\mathrm{rms}}\,k_{\mathrm{mc,rms}}$ ($97.50\%$--$99.37\%$ match across three models), explaining why $D=64$ \texttt{Llama-3.2-1B} ($\sigma_\perp = 2.298$) and $H_{\mathrm{kv}}=2$ \texttt{Qwen2.5-1.5B} ($\sigma_\perp = 2.195$) cross the Random Energy Model (REM) softmax noise cliff while \texttt{Llama-3.2-3B} ($\sigma_\perp = 1.478$) succeeds, and falsifying deterministic-constant $s_{\mathrm{uip\_det}} = (\pi/2) s_{\mathrm{l2}}$ (PPL $120.145$).
+  \item \textbf{AM-GM Equivalence Theorem and Single-$L_2$-Norm Scaling $s_{\mathrm{cn}}$ (\texttt{E49}, \texttt{E49b}):} We prove that replacing $s_{\mathrm{uip\_raw}}$ with AM-GM empirical-Bayes shrinkage $s_{\mathrm{eb50}}$ cancels first-order $\hat{\rho}$ sensitivity identically at $\hat{\rho} = \rho$, making the division-free Single-$L_2$-Norm scale $s_{\mathrm{cn}}(\gamma) = \gamma\sqrt{\pi/2}\,\|k_{\mathrm{mc}}\|_2/\sqrt{D}$ second-order equivalent to $s_{\mathrm{eb50}}$ ($0/252$ discordant NIAH trials across three models), uncovering a monotonic $\gamma^*(\sigma_\perp)$ Pareto frontier where \texttt{Qwen2.5-3B} 1-bit NIAH rises $1.71\times$ under \texttt{eb50\_g95} ($24/52 = 46.15\%$ vs.\ $14/52 = 26.92\%$, $p=0.00635$) and $1.57\times$ under measured \texttt{cn\_g90} ($22/52 = 42.31\%$, $p=0.0386$; \texttt{cn\_g95} was not evaluated on \texttt{Qwen2.5-3B} NIAH/PPL in \texttt{E49}, only \texttt{E49} geometry), while \texttt{Llama-3.2-3B} full $N=60$ NIAH stays statistically indistinguishable at $\gamma=0.95$ ($48/60$ vs.\ $50/60$, $p=0.6875$).
+  \item \textbf{Compiled \texttt{sm\_75} 1M-Token $s_{\mathrm{cn}}$ Kernel and Real-LLM Rescue (\texttt{E50}):} Realizing $s_{\mathrm{cn}}$ on \texttt{E42}'s exact $36\,\text{B/kv}$ byte-iso layout ($19/19$ zero-spill kernels) eliminates $104$ SASS instructions and both FP32 \texttt{RCP} divisions ($2 \to 0$), wins $29/30$ K+V and $30/30$ K-only pack blocks, suppresses adversarial 1-sparse blowup $10.03\times$, achieves $3.92\times$ faster like-for-like 32-layer 1M KV-attention decode at shared-prefix / speculative-tree $M=16$ ($37.72$\,tok/s live 32L synthetic residency over one single shared $9.6637$\,GB KV cache in $13,880.2$\,MiB NVML), verifies minimum CUDA-vs-Python cosine $0.99999803$ across all $64$ real layers, and cuts compiled-kernel 4K WikiText-2 PPL via $\gamma=0.90$ damping (\texttt{cn\_g90}) by $-9.11$ (\texttt{Qwen2.5-1.5B}) and $-3.61$ (\texttt{Qwen2.5-3B}) across $8/8$ windows each (vs.\ undamped \texttt{cn\_g100}: $-1.01$ and $-0.22$, $5/8$ wins each).
+\end{enumerate}
+
+\section{Background, Hardware Envelope, and Epistemic Protocol}
+\label{sec:setup}
+
+All 11 receipts in this study were executed live on a single NVIDIA Tesla T4 (\texttt{sm\_75}, 40 SMs, 70\,W enforced power cap, 320.0\,GB/s peak GDDR6 bandwidth, CUDA driver \texttt{580.82.07}, \texttt{nvcc} 13.0). As verified across $6/6$ \texttt{cudaMemGetInfo} readings in \texttt{E42} and re-confirmed in \texttt{E47} and \texttt{E50}, NVML reports $15,360.0$\,MiB physical GDDR6 while CUDA exposes $14,912.7$\,MiB usable memory after driver/ECC reservation ($447.3$\,MiB). Every JSON receipt carries a canonical SHA-256 self-seal computed over sorted compact JSON excluding \texttt{receipt\_sha256} via Python \texttt{json.dumps(..., sort\_keys=True, separators=(",", ":"))} (default ASCII escaping, which is required to reproduce \texttt{E43}'s seal containing non-ASCII characters). Receipts \texttt{E42}--\texttt{E49b} record exact Python driver \texttt{script\_sha256} digests (plus \texttt{cuda\_source\_sha256} for \texttt{E42} and \texttt{E47}), whereas \texttt{E50} explicitly recorded \texttt{script\_sha256\_source = "cuda\_src\_fallback"} (falling back to the embedded CUDA source digest \texttt{cuda\_src\_sha256} rather than hashing a separate Python driver file).
+
+\paragraph{Strict Reporting Discipline.}
+Throughout this paper we enforce four mandatory reporting separations: (i)~\emph{Projected 32L (1 layer $\times 32$)} throughput (extrapolated from paired ABBA single-layer timings) is always separated from \emph{Live 32L synthetic-residency} throughput (physically allocating all 32 distinct KV layers in GDDR6 and running all 32 layers sequentially); (ii)~\emph{Shared-prefix / speculative-tree $M$ semantics}: $M$ denotes concurrent query tokens decoded per step ($M=1$ single-token decode; $M \in \{4, 8, 16\}$ in \texttt{E42} and $M=16$ in \texttt{E47}/\texttt{E50}) under \textbf{shared-prefix / speculative-tree decoding reading one single shared resident KV cache}---NOT $M$ independent sequences with separate KV caches (confirmed by identical $9.6637$\,GB 32L cold-KV reads across $M=1,4,8,16$ in \texttt{E42} and $M=1,16$ in \texttt{E50}, and one single $10.5$\,GiB 32L KV cache in \texttt{E47}); (iii)~\emph{KV-attention vs.\ full-layer decode scope}: \texttt{E42} and \texttt{E50} live 32L $1\text{M}$ throughput measures \textbf{32-layer KV-attention decode} (with 32L W4 weights resident in GDDR6; \texttt{E42} also records $2.38$\,tok/s at $M=1$ when adding measured 32L W4-g128 GEMV projections), whereas \texttt{E47} live 32L $512\text{K}$ throughput measures \textbf{full 32-layer transformer decode} (attention + W4 projections); and (iv)~\emph{Embedding VRAM accounting}: untied Llama-3-8B FP16 \texttt{embed\_tokens} ($1,002.0$\,MiB) $+$ \texttt{lm\_head} ($1,002.0$\,MiB) $= 2,004.0$\,MiB would push $512\text{K}$ and $1\text{M}$ residency past the $14,912.7$\,MiB usable ceiling, so \texttt{E42} physically allocates W4-g128 embeddings ($532.31$\,MiB) while \texttt{E47} and \texttt{E50} exclude embeddings from GPU residency (requiring W4 embeddings or CPU \texttt{embed\_tokens} lookup). Real-LLM perplexity and passkey NIAH evaluations span $\le 8\text{K}$ context; $512\text{K}$ and $1\text{M}$ runs measure compiled kernel residency and latency on synthetic 32-layer tensors.
+
+Table~\ref{tab:models} summarizes the four real LLMs forming our $2\times 2$ architectural factorial.
+
+\begin{table}[t]
+\centering
+\caption{Hardware envelope and $2\times 2$ real-LLM factorial models audited across \texttt{E42}--\texttt{E50} on a single 70\,W Tesla T4 (\texttt{sm\_75}, 15,360.0\,MiB NVML / 14,912.7\,MiB \texttt{cudaMemGetInfo}, driver \texttt{580.82.07}).}
+\label{tab:models}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model & Receipt(s) & Params & Layers & $H_q$ & $H_{\mathrm{kv}}$ & $D$ & Max $\|b_k\|_2$ \\
+\midrule
+\texttt{Qwen2.5-1.5B-Instruct} & E42, E43/b, E47--E50 & 1,543,714,304 & 28 & 12 & 2 & 128 & 821.164 \\
+\texttt{Qwen2.5-3B-Instruct} & E45, E49, E50 & 3,085,938,688 & 36 & 16 & 2 & 128 & 245.448 \\
+\texttt{Llama-3.2-3B-Instruct} & E44, E48, E49/b & 3,212,749,824 & 28 & 24 & 8 & 128 & 0.000 \\
+\texttt{Llama-3.2-1B-Instruct} & E46, E48 & 1,235,814,400 & 16 & 32 & 8 & 64 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{1M-Token 1-Bit Residency Baseline (\texttt{E42}) and Multi-Model Real-LLM Factorial (\texttt{E43}--\texttt{E46})}
+\label{sec:e42_e46}
+
+\subsection{Live 32-Layer 1M-Token \texttt{K1V1} Residency and Noise Floor (\texttt{E42})}
+\label{sec:e42}
+
+\texttt{E42} demonstrates physical 32-layer $1{,}048{,}576$-token residency for Llama-3-8B GQA geometry ($32\text{L} \times 8 H_{\mathrm{kv}} \times 1\text{M}$) on a single 16\,GiB Tesla T4 using a zero-padding $36\,\text{B/kv}$ structure-of-arrays layout: $16\,\text{B}$ K sign bits (\texttt{uint4}) $+ 2\,\text{B}$ K FP16 scale $+ 16\,\text{B}$ V sign bits (\texttt{uint4}) $+ 2\,\text{B}$ V FP16 scale ($14.22\times$ compression vs.\ $512\,\text{B/kv}$ FP16). Across $20/20$ PTXAS-audited kernels, \texttt{E42} achieves $0\,\text{B}$ register spills. Physically allocating all 32 cold 1M layers ($9,216.0$\,MiB $= 9.000$\,GiB $= 9.6637$\,GB), a 32-layer 4K FP16 hot window ($512.0$\,MiB), 32-layer W4-g128 linear weights ($3,536.51$\,MiB), and W4-g128 \texttt{embed\_tokens} $+$ \texttt{lm\_head} ($532.31$\,MiB) occupies $14,420.2 / 15,360.0$\,MiB NVML post-allocation ($939.8$\,MiB free; $14,650.2$\,MiB peak during decode, $709.8$\,MiB free; zero host swap verified). However, \texttt{E42}'s WMMA continuous-$Q$ 32-layer KV-attention decode kernel achieves only $2.82$\,tok/s at $M=1$ ($355.15$\,ms; $2.38$\,tok/s or $420.78$\,ms when adding measured 32L W4-g128 GEMV projections of $65.63$\,ms) and $9.62$\,tok/s at shared-prefix / speculative-tree $M=16$ ($1,662.56$\,ms; $M \in \{4, 8, 16\}$ read the exact same single shared $9.6637$\,GB 32L KV cache, not $M$ independent sequences), and its real-LLM hybrid audit on \texttt{Qwen2.5-1.5B} ($8$ WikiText-2 windows, $s4r256$ hot window; $20$-trial 4K cold-tier NIAH with $s4r512$) exposes the 1-bit quality dilemma: MMSE \texttt{k1v1\_l2} yields $10.3296$ PPL (vs.\ FP16 $8.3287$) but $0/20$ ($0.0\%$) NIAH, whereas naive \texttt{k1v1\_uip} lifts NIAH to $6/20$ ($30.0\%$) at the cost of degrading PPL to $12.0710$ (\texttt{k1v1\_const}: $7/20 = 35.0\%$, PPL $12.3207$). Table~\ref{tab:1m_residency} contrasts \texttt{E42} directly with our final compiled \texttt{E50} $s_{\mathrm{cn}}$ realization on like-for-like 32-layer KV-attention decode.
+
+\begin{table}[t]
+\centering
+\caption{Live 32-layer 1M-token ($L = 1{,}048{,}576$, $32\text{L} \times 8 H_{\mathrm{kv}}$, exact $36\,\text{B/kv} = 9,216.0$\,MiB $= 9.6637$\,GB cold KV) synthetic residency and \textbf{32-layer KV-attention decode} throughput (32L W4 weights resident; \texttt{E42} also records $2.38$\,tok/s at $M=1$ when adding W4 GEMV projections) on one 70\,W Tesla T4: \texttt{E42} baseline vs.\ \texttt{E50} compiled Single-$L_2$-Norm $s_{\mathrm{cn}}$ kernel. $M=16$ denotes shared-prefix / speculative-tree decoding reading one single shared resident $9.6637$\,GB KV cache (not $16$ independent sequences). Untied FP16 \texttt{embed\_tokens} $+$ \texttt{lm\_head} ($2,004.0$\,MiB) exceed the $14,912.7$\,MiB usable pool in both runs.}
+\label{tab:1m_residency}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Campaign / Kernel & PTXAS & Emb.\ in & Post-Alloc & Peak & $M=1$ Live & $M=16$ Live & $M=16$ Proj \\
+ & (Spills) & VRAM & NVML (MiB) & NVML & ms (tok/s) & ms (tok/s) & 32L (tok/s) \\
+\midrule
+\texttt{E42} pure WMMA ($Q_{\text{FP16}}$) & 20 (0) & W4 (532.3\,MiB) & 14,420.2 & 14,650.2 & 355.15 (2.82) & 1,662.56 (9.62) & --- \\
+\texttt{E42} pure POPC ($Q_{\text{1-bit}}$) & 20 (0) & W4 (532.3\,MiB) & 14,420.2 & 14,650.2 & 247.64 (4.04) & 1,196.97 (13.37) & --- \\
+\texttt{E42} hybrid (+4K FP16) & 20 (0) & W4 (532.3\,MiB) & 14,420.2 & 14,650.2 & 384.11 (2.60) & 1,910.13 (8.38) & --- \\
+\texttt{E50} $s_{\mathrm{cn}}$ MMA ($Q_{\text{FP16}}$) & 19 (0) & Excluded & 13,880.2 & 13,882.2 & 210.90 (4.74) & 424.23 (37.72) & 37.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Key Mean-Centering, Sink+Recent Rescue, and \texttt{K3V2} Asymmetry (\texttt{E43}, \texttt{E43b})}
+\label{sec:e43}
+
+\texttt{E43} audits all 28 layers of \texttt{Qwen2.5-1.5B-Instruct} and uncovers a massive Layer-0 \texttt{k\_proj.bias} ($L_2$ norm $821.164$, $99.959\%$ concentrated in low-frequency RoPE pairs $48$--$63$), inflating raw key norms $41.72\times$. Because softmax is invariant to subtracting a per-head mean key vector $\mu_k$ from every key ($q^\top(k_i - \mu_k) = q^\top k_i - q^\top \mu_k$), storing $\mu_k$ ($14.0$\,KiB/sequence for \texttt{Qwen2.5-1.5B}) collapses uncentered 4K catastrophe from PPL $4,402.41$ (KL $5.8106$) to PPL $14.6149$ (KL $0.0154$, $377.10\times$ KL reduction) on \texttt{e39\_fwht\_k4v4}, from PPL $4,190.33$ (KL $5.7594$) to $14.7396$ (KL $0.0166$, $346.61\times$ KL reduction) on \texttt{e40\_fwht\_k4v6}, and from PPL $2,570.98$ (KL $5.2140$) to $15.2825$ (KL $0.0458$, $113.86\times$ KL reduction) on \texttt{e41\_fwht\_k2v3\_uip\_\_s4r64}, while cutting single-step Suite~A Softmax $L_1$ error $1.66\times$--$1.81\times$. Keeping $4$ attention sinks~\cite{xiao2024streamingllm} and $64$ recent FP16 tokens (\texttt{s4r64}) further cuts 4K \texttt{K2V3} UIP PPL from $20.0087$ to $15.2825$.
+
+In \texttt{E43b} ($16$ non-overlapping WikiText-2 windows $= 4,096$ eval tokens with $10{,}000$-resample paired bootstrap CIs, plus $100$ paired 4K/8K passkey NIAH trials per arm), allocating one more bit to keys than values at the exact same $84\,\text{B/kv}$ budget (\texttt{K3V2} vs.\ \texttt{K2V3}) cuts logit KL $1.91\times$ under UIP ($0.03461 \to 0.01808$) and $2.34\times$ under MMSE ($0.06139 \to 0.02629$), winning $16/16$ MMSE windows ($p < 0.0002$) while maintaining $100/100$ NIAH. Table~\ref{tab:e43_e43b} consolidates the \texttt{E43}/\texttt{E43b} evidence.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E43} (4K single-stream diagnostic) and \texttt{E43b} (16-window WikiText-2 PPL + 100-trial 4K/8K NIAH) on \texttt{Qwen2.5-1.5B-Instruct}, documenting key mean-centering ($K-\mu_k$), \texttt{s4r64} hybrid rescue, and byte-iso $84\,\text{B/kv}$ \texttt{K3V2} vs.\ \texttt{K2V3} asymmetry.}
+\label{tab:e43_e43b}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Suite & Method & B/kv & PPL & $\Delta$NLL & Logit KL & NIAH \\
+\midrule
+E43 4K & \texttt{fp16\_ref} & 512 & 14.4199 & 0.00000 & 0.00000 & --- \\
+E43 4K & \texttt{raw\_e39\_fwht\_k4v4\_\_s0r0} (no $\mu_k$) & 136 & 4,402.4100 & --- & 5.81057 & --- \\
+E43 4K & \texttt{e39\_fwht\_k4v4} (with $\mu_k$) & 136 & 14.6149 & --- & 0.01541 & --- \\
+E43 4K & \texttt{raw\_e41\_fwht\_k2v3\_uip\_\_s4r64} (no $\mu_k$) & 84 & 2,570.9800 & --- & 5.21404 & --- \\
+E43 4K & \texttt{e41\_fwht\_k2v3\_uip\_\_s0r0} (with $\mu_k$) & 84 & 20.0087 & --- & 0.32796 & --- \\
+E43 4K & \texttt{e41\_fwht\_k2v3\_uip\_\_s4r64} ($\mu_k$ + \texttt{s4r64}) & 84 & 15.2825 & --- & 0.04579 & --- \\
+\midrule
+E43b 16w & \texttt{fp16\_ref} & 512 & 7.3322 & 0.00000 & 0.00000 & 100/100 \\
+E43b 16w & \texttt{e41\_fwht\_k3v2\_l2\_\_s4r64} & 84 & 7.5847 & 0.03386 & 0.02629 & 100/100 \\
+E43b 16w & \texttt{e41\_fwht\_k3v2\_uip\_\_s4r64} & 84 & 7.5049 & 0.02327 & 0.01808 & 100/100 \\
+E43b 16w & \texttt{e41\_fwht\_k2v3\_l2\_\_s4r64} & 84 & 7.8776 & 0.07174 & 0.06139 & 100/100 \\
+E43b 16w & \texttt{e41\_fwht\_k2v3\_uip\_\_s4r64} & 84 & 7.5887 & 0.03437 & 0.03461 & 100/100 \\
+E43b 16w & \texttt{e42\_fwht\_k1v1\_l2\_\_s4r64} & 36 & 12.4966 & 0.53317 & 0.51383 & 0/100 \\
+E43b 16w & \texttt{e42\_fwht\_k1v1\_uip\_\_s4r64} & 36 & 14.0948 & 0.65353 & 0.63908 & 15/100 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{$2\times 2$ Architectural Factorial Across Four Real LLMs (\texttt{E44}--\texttt{E46})}
+\label{sec:factorial}
+
+To test whether these findings generalize beyond \texttt{Qwen2.5-1.5B}, \texttt{E44} (\texttt{Llama-3.2-3B}, bias-free, $D=128$, $H_{\mathrm{kv}}=8$), \texttt{E45} (\texttt{Qwen2.5-3B}, biased Layer-0 norm $245.448$, $D=128$, $H_{\mathrm{kv}}=2$), and \texttt{E46} (\texttt{Llama-3.2-1B}, bias-free, $D=64$, $H_{\mathrm{kv}}=8$) execute the identical 16-window WikiText-2 PPL and 60-trial 4K/8K passkey NIAH protocol (Table~\ref{tab:factorial}). Three universal architectural laws emerge:
+\begin{enumerate}
+  \item \textbf{\texttt{K3V2} beats byte-iso \texttt{K2V3} on all four models:} Under \texttt{s4r64}, \texttt{K3V2} UIP cuts logit KL by $1.91\times$ (\texttt{Qwen2.5-1.5B}), $1.54\times$ (\texttt{Llama-3.2-3B}, $14/16$ windows, $p<0.0002$), $1.63\times$ (\texttt{Qwen2.5-3B}), and $3.14\times$ (\texttt{Llama-3.2-1B}, $16/16$ windows, $p<0.0002$), and MMSE KL by $2.34\times$--$3.29\times$. Without \texttt{s4r64} (\texttt{s0r0}), \texttt{K3V2} UIP beats \texttt{K2V3} UIP on $16/16$ windows in \texttt{E44}, $15/16$ in \texttt{E45}, and $16/16$ in \texttt{E46} ($1.68\times$--$4.94\times$ lower KL).
+  \item \textbf{Mean-centering is mandatory for biased Qwen models and still helpful on bias-free Llama:} On \texttt{Qwen2.5-3B} (\texttt{E45}), omitting $K-\mu_k$ explodes 4-bit \texttt{s0r0} PPL from $6.5835$ to $17.3986$ ($87.84\times$ higher KL; $137.69\times$ under \texttt{s4r64}). Even on bias-free \texttt{Llama-3.2-3B} and \texttt{Llama-3.2-1B}, RoPE key projections exhibit non-zero mean norms ($\|\mu_k\|_2 \approx 14.4$--$14.8$), so $K-\mu_k$ still reduces 4-bit KL by $1.09\times$--$1.53\times$.
+  \item \textbf{$D=128$ succeeds while $D=64$ collapses under 1-bit $s_{\mathrm{uip\_raw}}$:} On $D=128$ \texttt{Llama-3.2-3B} (\texttt{E44}), 1-bit \texttt{uip\_raw} achieves $53/60$ ($88.3\%$) NIAH (vs.\ $0/60$ for MMSE) and improves PPL from $13.7281$ to $10.6148$ ($15/16$ windows, $p<0.0002$). On $D=128$ \texttt{Qwen2.5-3B} (\texttt{E45}), it reaches $12/60$ ($20.0\%$) NIAH and improves PPL from $11.5762$ to $10.0942$. In stark contrast, on $D=64$ \texttt{Llama-3.2-1B} (\texttt{E46}), $s_{\mathrm{uip\_raw}}$ collapses WikiText-2 PPL to $115.9650$ (vs.\ MMSE $19.5786$, $0/16$ wins, $\Delta\text{NLL} = +1.7789$) and yields only $3/60$ ($5.0\%$) NIAH. Even replacing per-row $s_{\mathrm{uip\_raw}}$ with the naive Gaussian constant $(\pi/2) s_{\mathrm{l2}}$ (\texttt{k1v1\_l2\_c}) collapses to PPL $120.3410$---proving the failure mechanism is deeper than mere per-row variance alone.
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\caption{Complete $2\times 2$ architectural factorial across four real LLMs (\texttt{E43b}, \texttt{E44}, \texttt{E45}, \texttt{E46}; \texttt{s4r64} hybrid, 16-window WikiText-2 PPL / logit KL and 4K+8K passkey NIAH). Byte-iso pair is $84\,\text{B/kv}$ at $D=128$ and $44\,\text{B/kv}$ at $D=64$; 1-bit \texttt{K1V1} is $36\,\text{B/kv}$ at $D=128$ and $20\,\text{B/kv}$ at $D=64$.}
+\label{tab:factorial}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model ($D$, $H_{\mathrm{kv}}$) & FP16 & K3V2 UIP & K2V3 UIP & K3V2/K2V3 & K1V1 L2 & K1V1 UIP & K1V1 UIP \\
+ & PPL & PPL (KL) & PPL (KL) & KL Ratio & PPL (NIAH) & PPL (KL) & NIAH \\
+\midrule
+\texttt{Qwen2.5-1.5B} (128, 2) & 7.3322 & 7.5049 (0.0181) & 7.5887 (0.0346) & $1.91\times$ & 12.4966 (0/100) & 14.0948 (0.6391) & 15/100 (15.0\%) \\
+\texttt{Qwen2.5-3B} (128, 2) & 6.5397 & 6.6691 (0.0176) & 6.7057 (0.0287) & $1.63\times$ & 11.5762 (0/60) & 10.0942 (0.4580) & 12/60 (20.0\%) \\
+\texttt{Llama-3.2-3B} (128, 8) & 8.7191 & 8.6728 (0.0156) & 8.8727 (0.0240) & $1.54\times$ & 13.7281 (0/60) & 10.6148 (0.2509) & 53/60 (88.3\%) \\
+\texttt{Llama-3.2-1B} (64, 8) & 10.4436 & 10.6430 (0.0258) & 11.3325 (0.0811) & $3.14\times$ & 19.5786 (0/60) & 115.9650 (2.3930) & 3/60 (5.0\%) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Compiled \texttt{sm\_75} \texttt{K3V2} (\texttt{84 B/kv}) 512K Double Victory (\texttt{E47})}
+\label{sec:e47}
+
+To turn the \texttt{E43b}--\texttt{E46} \texttt{K3V2} discovery into live Turing silicon, \texttt{E47} implements a bit-planar $2+1$ \texttt{lop3.b32} unpacker for 3-bit UIP keys paired with a 2-bit MMSE value unpacker inside our single-pass \texttt{mma.sync.aligned.m16n8k8} split-K attention kernel at the exact same $84\,\text{B/kv}$ budget as \texttt{E41}'s \texttt{K2V3} ($48\,\text{B}$ K bits $+ 2\,\text{B}$ K scale $+ 32\,\text{B}$ V bits $+ 2\,\text{B}$ V scale $= 84\,\text{B/kv}$, $10.500$\,GiB for 32 layers at $512\text{K}$). All $50/50$ PTXAS-compiled kernels report $0\,\text{B}$ stack and $0\,\text{B}$ spill stores/loads, and all $40/40$ runtime-audited kernels report \texttt{cudaFuncGetAttributes().localSizeBytes == 0} (max $192$ registers on the $M=16$ stage-1 kernel at $2$ blocks/SM, $16,640$\,B shared memory). All $20/20$ negative controls (bitplane-2 corruption, zeroed scales, negated V scale, wrong Rademacher seed) fail accuracy checks as expected.
+
+\paragraph{Speed Victory ($16/16$ Paired ABBA Wins) and Live 512K Residency.}
+Why is \texttt{K3V2} not only higher quality than byte-iso \texttt{K2V3}, but also \emph{faster} on \texttt{sm\_75}? Unpacking 3-bit keys occurs once per KV block inside the QK inner loop where warp-uniform bitplane loads hide cleanly behind FP16 tensor-core issue latency, whereas unpacking 2-bit values instead of 3-bit values cuts PV dequantization work on the register-pressured output accumulator path. Following an $18.83$\,s burn-in to $62^\circ\text{C}$, across all $16/16$ paired ABBA conditions ($32\text{K}$--$512\text{K}$, $M \in \{1, 16\}$, standalone attention and full 32L-geometry transformer layer), \texttt{K3V2} beats \texttt{K2V3} by $+1.55\%$ to $+5.45\%$ (Table~\ref{tab:e47_speed}): across the 16 conditions, \texttt{temp\_c\_max} spanned $63$--$81^\circ\text{C}$ with each \texttt{K3V2}/\texttt{K2V3} pair matched within $\le 1^\circ\text{C}$ ($63/63^\circ\text{C}$ up to $81/80^\circ\text{C}$), and we note transparently that \texttt{K3V2} ran at higher mean \texttt{sm\_clock\_mhz} than \texttt{K2V3} in $14/16$ pairs under the $70$\,W power cap. On live 32-layer $512\text{K}$ \textbf{full-layer transformer decode} (attention + W4 projections) over synthetic residency ($32\text{L}$ W4 linear weights $3,440.25$\,MiB $+$ one single shared $10.5$\,GiB KV cache; untied $2,004.0$\,MiB FP16 embeddings excluded), \texttt{K3V2} fits in $14,784.19 / 15,360.0$\,MiB NVML ($575.81$\,MiB free) and executes at $7.80$\,tok/s ($M=1$, $128.20$\,ms) and $69.33$\,tok/s at shared-prefix / speculative-tree $M=16$ ($230.77$\,ms, reading one single shared $10.5$\,GiB KV cache, not $16$ independent sequences; projected 32L (1 layer $\times 32$): $8.11$ and $69.57$\,tok/s). We explicitly note that the sequential live-32L run reached $82$--$85^\circ\text{C}$ and thermally throttled the subsequent \texttt{K2V3} arm ($616.8$\,MHz vs.\ $948.7$\,MHz for \texttt{K3V2}); accordingly, our speed comparison rests strictly on the pair-matched $16/16$ ABBA sweep.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E47} compiled \texttt{sm\_75} \texttt{K3V2} vs.\ byte-iso \texttt{K2V3} ($84\,\text{B/kv}$) paired ABBA sweep ($16/16$ wins; post-$62^\circ\text{C}$ burn-in, \texttt{temp\_c\_max} $63$--$81^\circ\text{C}$ matched within $\le 1^\circ\text{C}$ per pair, \texttt{K3V2} higher mean \texttt{sm\_clock\_mhz} in $14/16$ pairs under $70$\,W cap) and live 32-layer 512K \textbf{full-layer transformer decode} (attention + W4 projections) over synthetic residency ($14,784.2 / 15,360.0$\,MiB NVML, untied $2,004.0$\,MiB FP16 embeddings excluded). $M=16$ denotes shared-prefix / speculative-tree decoding reading one single shared $10.5$\,GiB KV cache (not $16$ independent sequences).}
+\label{tab:e47_speed}
+\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Regime & Context, $M$ & K3V2 med (ms) & K2V3 med (ms) & Speedup (95\% CI) & K3V2 Proj 32L & Live 32L \\
+\midrule
+Attn & 32K, $M=1$ & 0.1746 & 0.1785 & $1.0227\times$ [1.0222, 1.0233] & 179.02 tok/s & --- \\
+Attn & 32K, $M=16$ & 0.3788 & 0.3932 & $1.0379\times$ [1.0376, 1.0384] & 1,319.79 tok/s & --- \\
+Attn & 128K, $M=1$ & 0.7167 & 0.7488 & $1.0448\times$ [1.0429, 1.0560] & 43.60 tok/s & --- \\
+Attn & 128K, $M=16$ & 1.5153 & 1.5647 & $1.0326\times$ [1.0314, 1.0642] & 329.96 tok/s & --- \\
+Attn & 256K, $M=1$ & 1.4769 & 1.5462 & $1.0470\times$ [1.0461, 1.0472] & 21.16 tok/s & --- \\
+Attn & 256K, $M=16$ & 3.0747 & 3.1942 & $1.0389\times$ [1.0359, 1.0632] & 162.62 tok/s & --- \\
+Attn & 512K, $M=1$ & 3.1292 & 3.2998 & $1.0545\times$ [1.0543, 1.0553] & 9.99 tok/s & --- \\
+Attn & 512K, $M=16$ & 6.3121 & 6.5637 & $1.0399\times$ [1.0385, 1.0652] & 79.21 tok/s & --- \\
+\midrule
+Layer & 32K, $M=1$ & 0.6817 & 0.6929 & $1.0165\times$ [1.0153, 1.0181] & 45.84 tok/s & --- \\
+Layer & 32K, $M=16$ & 1.0662 & 1.1045 & $1.0359\times$ [1.0324, 1.0371] & 468.94 tok/s & --- \\
+Layer & 128K, $M=1$ & 1.2574 & 1.2877 & $1.0241\times$ [1.0231, 1.0255] & 24.85 tok/s & --- \\
+Layer & 128K, $M=16$ & 2.1690 & 2.2385 & $1.0320\times$ [1.0177, 1.0336] & 230.52 tok/s & --- \\
+Layer & 256K, $M=1$ & 2.0898 & 2.1222 & $1.0155\times$ [1.0148, 1.0171] & 14.95 tok/s & --- \\
+Layer & 256K, $M=16$ & 3.7663 & 3.8926 & $1.0335\times$ [1.0252, 1.0347] & 132.76 tok/s & --- \\
+Layer & 512K, $M=1$ & 3.8523 & 3.9944 & $1.0369\times$ [1.0250, 1.0377] & 8.11 tok/s & 7.80 tok/s \\
+Layer & 512K, $M=16$ & 7.1869 & 7.4218 & $1.0327\times$ [1.0306, 1.0622] & 69.57 tok/s & 69.33 tok/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Compiled-Kernel Quality Victory ($40/40$ Real 4K States).}
+Evaluating the compiled CUDA kernels directly on real 4K $(Q, K, V)$ tensors extracted from five layers ($L \in \{0, 7, 14, 21, 27\}$) across $8$ WikiText-2 windows ($40$ paired layer-window states, capture cosine $1.0000000$ vs.\ live SDPA) confirms exact \texttt{K3}/\texttt{V2} integer packing ($0$ bit errors, \texttt{max\_abs\_err} $= 0.0$ in Suite~1 pack/unpack controls) and fused-attention parity (aggregate kernel-vs-dequantized FP32 cosine $1.0000000$, \texttt{max\_abs\_err} $7.83\times 10^{-5}$ to $1.27\times 10^{-3}$ across all $10$ layer-regime combinations) alongside $40/40$ Softmax KL and logit RMSE wins for \texttt{K3V2} over \texttt{K2V3}: $3.72\times$ lower KL in pure \texttt{s0r0} ($0.12406$ vs.\ $0.46129$) and $4.37\times$ lower KL in \texttt{s4r64} hybrid ($0.04169$ vs.\ $0.18220$), with simultaneous attention-output cosine and MSE improvements (Table~\ref{tab:e47_quality}).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E47} Suite~3 compiled-kernel quality audit on $40$ real \texttt{Qwen2.5-1.5B} 4K layer-window states ($5$ layers $\times 8$ WikiText-2 windows).}
+\label{tab:e47_quality}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Regime & Kernel & Logit RMSE & Softmax KL & Softmax $L_1$ & Out Cos & Out MSE & Kern-vs-Deq Cos \\
+\midrule
+\texttt{s0r0} & \texttt{e47\_k3v2\_pack} & 0.80935 & 0.12406 & 0.27755 & 0.95463 & 0.01942 & 1.0000000 \\
+\texttt{s0r0} & \texttt{e41\_k2v3\_pack} & 1.52875 & 0.46129 & 0.52932 & 0.94329 & 0.02957 & 1.0000000 \\
+\texttt{s0r0} & \texttt{e41\_k2v2\_pack} & 1.52875 & 0.46129 & 0.52932 & 0.92142 & 0.03716 & 1.0000000 \\
+\midrule
+\texttt{s4r64} & \texttt{e47\_k3v2\_pack} & 0.65905 & 0.04169 & 0.14800 & 0.98894 & 0.01052 & 1.0000000 \\
+\texttt{s4r64} & \texttt{e41\_k2v3\_pack} & 1.24805 & 0.18220 & 0.30773 & 0.98142 & 0.01333 & 1.0000000 \\
+\texttt{s4r64} & \texttt{e41\_k2v2\_pack} & 1.24805 & 0.18220 & 0.30773 & 0.97757 & 0.01824 & 1.0000000 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Theory of 1-Bit Key Scaling: $\sigma_\perp$ Phase Transition, AM-GM Shrinkage, and Single-$L_2$-Norm Equivalence (\texttt{E48}--\texttt{E49b})}
+\label{sec:theory}
+
+\subsection{Closed-Form Orthogonal Logit-Noise Law and the Division Singularity}
+\label{sec:sigma_perp}
+
+Let $x = R(k - \mu_k) \in \mathbb{R}^D$ denote a mean-centered key rotated by a signed Walsh--Hadamard orthogonal transform $R$ ($R^\top R = I_D$), so $x$ is approximately isotropic Gaussian with per-coordinate RMS $k_{\mathrm{mc,rms}} = \|x\|_2 / \sqrt{D}$. Under 1-bit sign quantization $u = \mathrm{sign}(x) \in \{-1, +1\}^D$, we have $\|u\|_2 = \sqrt{D}$, $x^\top u = \|x\|_1$, and squared empirical cosine $\hat{\rho}^2 = \frac{(x^\top u)^2}{D \|x\|_2^2} = \frac{\|x\|_1^2}{D \|x\|_2^2}$, whose Gaussian expectation is $\rho^2 = \frac{2}{\pi} \approx 0.636620$. Decompose any reconstructed key $\hat{x} = s u$ along $x$ and its orthogonal complement $x_\perp$:
+\begin{equation}
+  \hat{x} = \underbrace{\frac{s \|x\|_1}{\|x\|_2^2}}_{\text{effective gain } g} x + \hat{x}_\perp, \qquad
+  \|\hat{x}_\perp\|_2^2 = \|\hat{x}\|_2^2 - g^2 \|x\|_2^2 = s^2 D (1 - \hat{\rho}^2).
+\end{equation}
+For an independent rotated query $\tilde{q} = R q$ with coordinate RMS $q_{\mathrm{rms}} = \|q\|_2 / \sqrt{D}$, the scaled attention logit error $\Delta \ell = \frac{\tilde{q}^\top (\hat{x} - x)}{\sqrt{D}}$ decomposes into a signal-attenuation term $(g - 1)\ell$ and an orthogonal zero-mean noise term $\varepsilon_\perp = \frac{\tilde{q}^\top \hat{x}_\perp}{\sqrt{D}}$.
+
+\begin{proposition}[Closed-Form 1-Bit Orthogonal Logit-Noise Law]
+\label{prop:sigma_perp}
+For an isotropic rotated key $x$ and independent query $\tilde{q}$ quantized with effective gain $\gamma \in (0, 1]$ (where $\mathbb{E}[g] = \gamma$), the orthogonal logit-noise standard deviation is independent of head dimension $D$ at fixed $(q_{\mathrm{rms}}, k_{\mathrm{mc,rms}})$ and equals
+\begin{equation}
+  \sigma_\perp(\gamma) = \gamma \sqrt{\frac{1}{\rho^2} - 1}\, q_{\mathrm{rms}}\, k_{\mathrm{mc,rms}}
+  = \gamma \sqrt{\frac{\pi}{2} - 1}\, q_{\mathrm{rms}}\, k_{\mathrm{mc,rms}}
+  \approx 0.75551\,\gamma\, q_{\mathrm{rms}}\, k_{\mathrm{mc,rms}}.
+  \label{eq:sigma_perp}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Since $\tilde{q}$ is orthogonal-isotropic with $\mathbb{E}[\tilde{q}\tilde{q}^\top] = q_{\mathrm{rms}}^2 I_D$, we obtain
+$\mathrm{Var}(\varepsilon_\perp) = \frac{q_{\mathrm{rms}}^2}{D} \|\hat{x}_\perp\|_2^2 = q_{\mathrm{rms}}^2 s^2 (1 - \hat{\rho}^2)$.
+At gain $\gamma$ where $s \approx \gamma \frac{1}{\rho} \frac{\|x\|_2}{\sqrt{D}} = \gamma \frac{k_{\mathrm{mc,rms}}}{\rho}$, substituting $\hat{\rho}^2 \approx \rho^2 = 2/\pi$ gives
+$\mathrm{Var}(\varepsilon_\perp) = \gamma^2 q_{\mathrm{rms}}^2 k_{\mathrm{mc,rms}}^2 \frac{1 - \rho^2}{\rho^2} = \gamma^2 (\pi/2 - 1) q_{\mathrm{rms}}^2 k_{\mathrm{mc,rms}}^2$.
+\end{proof}
+
+Proposition~\ref{prop:sigma_perp} immediately explains the \texttt{E44}--\texttt{E46} architectural paradox without invoking any ad hoc model-specific factor. Under softmax over $N$ distractor tokens, Gaussian orthogonal noise $\mathcal{N}(0, \sigma_\perp^2)$ creates a Random Energy Model (REM) extreme-value noise floor of $\sigma_\perp \sqrt{2 \ln N}$ (and inflates the partition function by $\exp(\sigma_\perp^2 / 2)$). Table~\ref{tab:e48} shows that Eq.~\eqref{eq:sigma_perp} at $\gamma = 1$ predicts empirical per-layer logit-error standard deviation across three distinct LLMs to $97.50\%$--$99.37\%$ accuracy! \texttt{Llama-3.2-1B} ($D=64$) has the highest RMS product ($q_{\mathrm{rms}} = 1.7568$, $k_{\mathrm{mc,rms}} = 1.7345$), driving $\sigma_\perp = 2.2983$ (empirical $2.2409$, $29.0\%$ attention-argmax flip rate, p99 logit spike $+7.181$), and \texttt{Qwen2.5-1.5B} reaches $\sigma_\perp = 2.1953$ (empirical $2.2100$, $26.7\%$ flip rate), whereas \texttt{Llama-3.2-3B} sits safely below the cliff at $\sigma_\perp = 1.4778$ (empirical $1.4684$, $8.3\%$ flip rate).
+
+\paragraph{Falsification of Naive \texttt{uip\_det}.}
+Comparing the five 1-bit key scales exposes why naive UIP and naive deterministic-constant scaling both fail:
+\begin{align}
+  s_{\mathrm{l2}} &= \frac{\|x\|_1}{D} = \hat{\rho}\,\frac{\|x\|_2}{\sqrt{D}}, &
+  s_{\mathrm{uip\_raw}} &= \frac{\|x\|_2^2}{\|x\|_1} = \frac{1}{\hat{\rho}}\,\frac{\|x\|_2}{\sqrt{D}}, \label{eq:scales_raw} \\
+  s_{\mathrm{uip\_det}} &= \frac{\pi}{2}\, s_{\mathrm{l2}} = \frac{\hat{\rho}}{\rho^2}\,\frac{\|x\|_2}{\sqrt{D}}, &
+  s_{\mathrm{eb50}}(\gamma) &= \gamma\,\frac{s_{\mathrm{l2}}}{\tfrac{1}{2}\hat{\rho}^2 + \tfrac{1}{2}\rho^2}
+    = \gamma\,\frac{2\hat{\rho}}{\hat{\rho}^2 + \rho^2}\,\frac{\|x\|_2}{\sqrt{D}}, \label{eq:scales_eb} \\
+  s_{\mathrm{cn}}(\gamma) &= \gamma\sqrt{\frac{\pi}{2}}\,\frac{\|x\|_2}{\sqrt{D}}. \label{eq:scales_cn}
+\end{align}
+Naive $s_{\mathrm{uip\_raw}}$ has a \emph{division singularity} as $\|x\|_1 \to 0$ (for a 1-sparse post-rotation vector, $\hat{\rho} = 1/\sqrt{D}$ inflates reconstructed key norm by $\sqrt{D} = 11.31\times$ at $D=128$, and on $D=64$ real keys $2.37\%$ of rows exceed $s_{\mathrm{uip}} / s_{\mathrm{l2}} > 1.80$ with max $2.455$). Naive $s_{\mathrm{uip\_det}}$ removes the division by multiplying $s_{\mathrm{l2}}$ by $\pi/2$, but \emph{falsifies cleanly in \texttt{E48}} (Table~\ref{tab:e48}): because $s_{\mathrm{l2}} \propto \hat{\rho}$, $s_{\mathrm{uip\_det}}$ still injects per-row $\hat{\rho}$ variance (magnifying high-$\hat{\rho}$ rows instead of low-$\hat{\rho}$ rows) and leaves $\sigma_\perp(1)$ undamped, \emph{worsening} PPL relative to $s_{\mathrm{uip\_raw}}$ on all three models (\texttt{Llama-3.2-1B}: $120.145$ vs.\ $115.754$; \texttt{Qwen2.5-1.5B}: $14.464$ vs.\ $14.107$; \texttt{Llama-3.2-3B}: $10.637$ vs.\ $10.611$).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E48} empirical validation of the closed-form $\sigma_\perp$ law (Eq.~\eqref{eq:sigma_perp}), falsification of naive \texttt{uip\_det}, and rescue via AM-GM \texttt{uip\_eb50} and damped gain ($\alpha_{75}, \alpha_{50}$) across three real LLMs.}
+\label{tab:e48}
+\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Model & $q_{\mathrm{rms}}$ & $k_{\mathrm{mc,rms}}$ & Pred $\sigma_\perp$ & Emp $\sigma_\perp$ & Match & \texttt{uip\_raw} & \texttt{uip\_det} & \texttt{eb50} / $\alpha_{75}$ \\
+ & & & & & (\%) & PPL (NIAH) & PPL (NIAH) & PPL (NIAH) \\
+\midrule
+\texttt{Llama-3.2-1B} ($D=64$) & 1.7568 & 1.7345 & 2.2983 & 2.2409 & 97.50\% & 115.754 (1/60) & 120.145 (0/60) & 98.002 (3/60) / 25.187 (3/60) \\
+\texttt{Qwen2.5-1.5B} ($D=128$) & 2.1067 & 1.3658 & 2.1953 & 2.2100 & 99.33\% & 14.107 (8/60) & 14.464 (7/60) & 13.700 (12/60) / 10.560 (21/60) \\
+\texttt{Llama-3.2-3B} ($D=128$) & 1.4598 & 1.3414 & 1.4778 & 1.4684 & 99.37\% & 10.611 (18/20) & 10.637 (19/20) & 10.558 (19/20) / 10.167 (---) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{AM-GM First-Order Cancellation Theorem and Single-$L_2$-Norm Equivalence (\texttt{E49}, \texttt{E49b})}
+\label{sec:amgm}
+
+Inspecting Eq.~\eqref{eq:scales_eb} reveals why AM-GM empirical-Bayes shrinkage $s_{\mathrm{eb50}}$ outperformed both $s_{\mathrm{uip\_raw}}$ and $s_{\mathrm{uip\_det}}$ across all three models in \texttt{E48}, and immediately yields a strictly simpler hardware-optimal estimator.
+
+\begin{theorem}[AM-GM Bound and Second-Order Equivalence of $s_{\mathrm{cn}}$ and $s_{\mathrm{eb50}}$]
+\label{thm:amgm}
+Let $f(\hat{\rho}) = \frac{2\hat{\rho}}{\hat{\rho}^2 + \rho^2}$ for $\hat{\rho} > 0$, where $\rho = \sqrt{2/\pi}$. Then:
+\begin{enumerate}
+  \item \textbf{Global AM-GM upper bound:} For every vector $x \neq 0$, $f(\hat{\rho}) \le \frac{1}{\rho} = \sqrt{\frac{\pi}{2}}$, with equality if and only if $\hat{\rho} = \rho$. Thus $s_{\mathrm{eb50}}(\gamma)$ is globally bounded by $s_{\mathrm{cn}}(\gamma)$ with no division singularity.
+  \item \textbf{Exact first-order cancellation:} Writing $\hat{\rho} = \rho + \delta$,
+  \begin{equation}
+    f'(\rho) = \left.\frac{2(\rho^2 - \hat{\rho}^2)}{(\hat{\rho}^2 + \rho^2)^2}\right|_{\hat{\rho}=\rho} = 0,
+    \qquad
+    \frac{s_{\mathrm{eb50}}(\gamma)}{s_{\mathrm{cn}}(\gamma)} = 1 - \frac{\delta^2}{2\rho^2} + O(\delta^3).
+    \label{eq:second_order}
+  \end{equation}
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+By the AM--GM inequality, $\frac{1}{2}(\hat{\rho}^2 + \rho^2) \ge \hat{\rho}\rho$, giving $f(\hat{\rho}) = \frac{\hat{\rho}}{\frac{1}{2}(\hat{\rho}^2 + \rho^2)} \le \frac{1}{\rho}$. Differentiating yields $f'(\hat{\rho}) = \frac{2(\rho^2 - \hat{\rho}^2)}{(\hat{\rho}^2 + \rho^2)^2}$, which vanishes at $\hat{\rho} = \rho$, and $f''(\rho) = -\frac{1}{\rho^3}$, yielding $f(\rho + \delta) = \frac{1}{\rho}\left(1 - \frac{\delta^2}{2\rho^2} + O(\delta^3)\right)$.
+\end{proof}
+
+For Gaussian $D=128$ rotated keys, empirical $\mathrm{SD}(\hat{\rho}) \approx 0.0184$ (from \texttt{E49}/\texttt{E49b} \texttt{bit\_exact\_verification} at $D=128$; $0.0191$--$0.0193$ on real rotated LLM keys), so the expected second-order discrepancy $\mathbb{E}[\delta^2 / (2\rho^2)] = (\pi/4)\,\mathrm{Var}(\hat{\rho}) \approx 0.785 \times 0.0184^2 \approx 2.7\times 10^{-4}$ ($\approx 2.9\times 10^{-4}$ on real keys)---genuinely less than half of one FP16 ULP ($2^{-11} = 4.88\times 10^{-4} \le 4.9\times 10^{-4}$ relative)! Consequently, $s_{\mathrm{cn}}(\gamma) = \gamma\sqrt{\pi/2}\,\|x\|_2 / \sqrt{D}$ is not merely an approximation to $s_{\mathrm{eb50}}(\gamma)$: it is second-order identical on rotated keys, strictly deterministic in reconstructed key norm ($\|\hat{x}\|_2 \equiv \gamma\sqrt{\pi/2}\,\|x\|_2$), completely immune to division blowup, and requires \emph{only a single $L_2$ reduction} (zero $\|x\|_1$, zero \texttt{fabsf}, zero division!).
+
+\texttt{E49} and \texttt{E49b} test Theorem~\ref{thm:amgm} empirically across all three $D=128$ models (note: in \texttt{E49}/\texttt{E49b}, the \texttt{g90} arm uses $\gamma_{90} = \alpha_{75}/(\pi/2) = 0.909155$ to match \texttt{E48}'s $\alpha_{75}$ mean gain exactly; \texttt{E50} uses literal $\gamma = 0.90$). Across all five paired $s_{\mathrm{cn}}$ vs.\ $s_{\mathrm{eb50}}$ NIAH evaluations---\texttt{Qwen2.5-1.5B} ($N=60$), \texttt{Qwen2.5-3B} ($N=52$), \texttt{Llama-3.2-3B} \texttt{E49} ($N=20$), and \texttt{Llama-3.2-3B} \texttt{E49b} at $\gamma=0.95$ ($N=60$) and $\gamma=\gamma_{90}$ ($N=60$)---there are \textbf{$0/252$ discordant NIAH trials} ($100.0\%$ trial-by-trial agreement, exact McNemar $p=1.0$ on all five contrasts) and $|\Delta\text{NLL}| \le 0.00132$! Furthermore, optimal damping $\gamma^*$ obeys a clean monotonic law in $\sigma_\perp$ (Table~\ref{tab:e49}): high-noise \texttt{Qwen2.5-1.5B} ($\sigma_\perp = 2.195$, Fisher $\gamma_{\mathrm{KL}} = 0.804$) minimizes PPL at $\gamma = 0.85$ ($10.233$) and peaks NIAH at $\gamma = 0.909$ ($19/60 = 31.67\%$ vs.\ $12/60 = 20.0\%$, $p=0.0391$); mid-noise \texttt{Qwen2.5-3B} ($\sigma_\perp = 1.948$, $\gamma_{\mathrm{KL}} = 0.840$) achieves a $1.71\times$ NIAH rescue under \texttt{eb50\_g95} ($24/52 = 46.15\%$ vs.\ $14/52 = 26.92\%$, exact McNemar $p=0.00635$) and a $1.57\times$ NIAH rescue under measured $s_{\mathrm{cn}}$ (\texttt{cn\_g90}: $22/52 = 42.31\%$, exact McNemar $p=0.0386$; \texttt{cn\_g95} was not evaluated on \texttt{Qwen2.5-3B} NIAH/PPL in \texttt{E49}, only \texttt{E49} geometry) while minimizing PPL at $\gamma = 0.909$ ($8.828$ vs.\ $10.094$, $16/16$ windows); and low-noise \texttt{Llama-3.2-3B} ($\sigma_\perp = 1.478$, $\gamma_{\mathrm{KL}} = 0.851$) improves PPL significantly ($10.188$ vs.\ $10.619$, $15/16$ windows, $p < 0.0002$) with a mild, statistically non-significant NIAH trade-off at $\gamma = 0.95$ ($48/60 = 80.0\%$ vs.\ $50/60 = 83.33\%$, $p=0.6875$) and a larger drop at $\gamma = 0.909$ ($44/60 = 73.33\%$, $p=0.0703$). Across all four tested models in \texttt{E48}--\texttt{E49b}, damping $\gamma \in [0.90, 0.95]$ consistently improves WikiText-2 PPL and logit KL over $s_{\mathrm{uip\_raw}}$, strongly lifts \texttt{Qwen2.5} NIAH, and incurs only a mild NIAH trade-off on low-noise \texttt{Llama-3.2-3B} ($50/60 \to 48/60$ at $\gamma=0.95$, $44/60$ at $\gamma=0.909$).
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E49} and \texttt{E49b} Single-$L_2$-Norm $s_{\mathrm{cn}}$ vs.\ AM-GM $s_{\mathrm{eb50}}$ Pareto sweep across three $D=128$ models, proving $0/252$ NIAH discordance ($60+52+20+60+60$), monotonic $\gamma^*(\sigma_\perp)$ scaling, and consistent $\gamma \in [0.90, 0.95]$ PPL/KL gains (with a mild \texttt{Llama-3.2-3B} NIAH trade-off: $50/60 \to 48/60$ at $\gamma=0.95$, $44/60$ at $\gamma=0.909$). (\texttt{g90} in \texttt{E49}/\texttt{E49b} denotes $\gamma = 0.909155$; \texttt{cn\_g95} was not evaluated on \texttt{Qwen2.5-3B} NIAH/PPL in \texttt{E49}, only \texttt{E49} geometry.)}
+\label{tab:e49}
+\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Model ($\sigma_\perp$, $\gamma_{\mathrm{KL}}$) & Arm & PPL & $\Delta$NLL & KL & NIAH & $p$ vs.\ Raw & Disc.\ vs.\ \texttt{eb50} \\
+\midrule
+\texttt{Qwen2.5-1.5B} & \texttt{uip\_raw} & 14.0523 & 0.65047 & 0.63661 & 12/60 (20.00\%) & --- & --- \\
+($2.1953$, $0.8037$) & \texttt{eb50\_g95} & 11.2485 & 0.42792 & 0.41222 & 15/60 (25.00\%) & 0.4531 & --- \\
+ & \texttt{eb50\_g90} & 10.4441 & 0.35372 & 0.33973 & 19/60 (31.67\%) & 0.0391 & --- \\
+ & \texttt{cn\_g90} & 10.4564 & 0.35490 & 0.34052 & 19/60 (31.67\%) & 0.0391 & 0/60 \\
+ & \texttt{cn\_g85} & 10.2329 & 0.33330 & 0.31479 & --- & --- & --- \\
+\midrule
+\texttt{Qwen2.5-3B} & \texttt{uip\_raw} & 10.0942 & 0.43417 & 0.45799 & 14/52 (26.92\%) & --- & --- \\
+($1.9484$, $0.8397$) & \texttt{eb50\_g95} & 8.9982 & 0.31923 & 0.33463 & 24/52 (46.15\%) & 0.00635 & --- \\
+ & \texttt{eb50\_g90} & 8.8394 & 0.30144 & 0.31097 & 22/52 (42.31\%) & 0.0386 & --- \\
+ & \texttt{cn\_g90} & 8.8277 & 0.30011 & 0.31078 & 22/52 (42.31\%) & 0.0386 & 0/52 \\
+\midrule
+\texttt{Llama-3.2-3B} & \texttt{uip\_raw} (E49, $N=20$) & 10.6107 & 0.19642 & 0.25092 & 18/20 (90.00\%) & --- & --- \\
+($1.4778$, $0.8506$) & \texttt{eb50\_g95} (E49, $N=20$) & 10.1825 & 0.15523 & 0.20948 & 18/20 (90.00\%) & 1.0000 & --- \\
+ & \texttt{cn\_g90} (E49, $N=20$) & 10.1753 & 0.15451 & 0.20814 & 16/20 (80.00\%) & 0.5000 & 0/20 \\
+ & \texttt{uip\_raw} (E49b, $N=60$) & 10.6187 & 0.19717 & 0.25128 & 50/60 (83.33\%) & --- & --- \\
+ & \texttt{eb50\_g95} (E49b, $N=60$) & 10.1893 & 0.15589 & 0.20983 & 48/60 (80.00\%) & 0.6875 & --- \\
+ & \texttt{cn\_g95} (E49b, $N=60$) & 10.1877 & 0.15574 & 0.20966 & 48/60 (80.00\%) & 0.6875 & 0/60 \\
+ & \texttt{cn\_g90} (E49b, $N=60$) & 10.1734 & 0.15433 & 0.20815 & 44/60 (73.33\%) & 0.0703 & 0/60 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Compiled \texttt{sm\_75} 1M-Token $s_{\mathrm{cn}}$ Kernel and Real-LLM Rescue (\texttt{E50})}
+\label{sec:e50}
+
+\texttt{E50} lowers Single-$L_2$-Norm $s_{\mathrm{cn}}(\gamma) = \gamma(\sqrt{\pi}/16)\sqrt{\sum_{j=1}^{128} x_j^2}$ directly into compiled \texttt{sm\_75} CUDA on \texttt{E42}'s exact $36\,\text{B/kv}$ layout ($0$ extra bytes, $0$ extra bits, $0$ extra decode FLOPs), fusing per-head mean centering ($K-\mu_k$), 128-point signed FWHT, single-warp $L_2$ reduction, and sign packing, paired with a zero-spill \texttt{mma.sync.aligned.m16n8k8} \texttt{lop3.b32} 1-bit decode kernel.
+
+\subsection{SASS Disassembly, Adversarial Stability, and Paired ABBA Pack/Decode}
+\label{sec:e50_silicon}
+
+All $19/19$ compiled kernels verify $0\,\text{B}$ PTXAS spills and $0\,\text{B}$ runtime \texttt{localSizeBytes}. Direct \texttt{cuobjdump --dump-sass} inspection confirms the microarchitectural elimination of the division singularity (Table~\ref{tab:e50_sass}):
+\begin{itemize}
+  \item \textbf{K+V pack ($36\,\text{B/kv}$):} $480 \to 376$ SASS instructions ($-104$, $-21.7\%$), \texttt{SHFL} $69 \to 64$, \texttt{MUFU} $3 \to 1$, FP32 \texttt{RCP} $2 \to 0$. Wins $29/30$ paired ABBA blocks across $L \in [4\text{K}, 1\text{M}]$ ($+2.11\%$--$+5.36\%$ faster; $5/6$ at 4K, $6/6$ at 32K--1M).
+  \item \textbf{K-only pack ($18\,\text{B/row}$):} $336 \to 232$ SASS instructions ($-104$, $-31.0\%$), \texttt{SHFL} $37 \to 32$, \texttt{MUFU} $3 \to 1$, FP32 \texttt{RCP} $2 \to 0$. Wins $30/30$ paired ABBA blocks ($+9.09\%$--$+13.39\%$ faster).
+  \item \textbf{Adversarial 1-sparse stability:} On a post-FWHT 1-sparse key ($\|x\|_2 = 9.9989$), compiled \texttt{uip\_raw} inflates the reconstructed key norm to $113.137$ ($11.315\times$ blowup), whereas compiled \texttt{cn\_g90} bounds it to $11.281$ ($1.128\times$ exact, \textbf{$10.03\times$ blowup suppression}).
+  \item \textbf{Zero decode overhead and $3.92\times$ faster 1M KV-attention decode:} Because the $36\,\text{B/kv}$ storage format is identical, $s_{\mathrm{cn}}$ matches $s_{\mathrm{uip\_raw}}$ decode latency ($0.9994\times$--$1.0237\times$ across $128\text{K}$, $512\text{K}$, $1\text{M}$). Replacing \texttt{E42}'s WMMA kernel with our register-tiled \texttt{mma.m16n8k8} \texttt{lop3} decode kernel accelerates like-for-like live 32-layer 1M-token \textbf{KV-attention decode} (32L W4 weights resident) at shared-prefix / speculative-tree $M=16$ (reading one single shared resident $9.6637$\,GB KV cache, not $16$ independent sequences) by \textbf{$3.92\times$} ($1,662.56 \to 424.23$\,ms, $9.62 \to 37.72$\,tok/s live 32L synthetic residency in $13,880.2 / 15,360.0$\,MiB NVML post-alloc, $13,882.2$\,MiB peak; projected 32L (1 layer $\times 32$): $37.75$\,tok/s; $M=1$: $210.90$\,ms / $4.74$\,tok/s live vs.\ $4.86$\,tok/s projected, $1.68\times$ faster than \texttt{E42}; $2.73\times$--$2.85\times$ faster than secondary 1-bit-$Q$ \texttt{POPC} at $M=16$). All three negative controls degrade as expected (wrong Rademacher seed cosine $0.3187$, zero K scale $0.2306$, flipped K bits $-0.0100$).
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E50} \texttt{cuobjdump --dump-sass} audit, paired ABBA pack speedups ($29/30$ K+V, $30/30$ K-only), and paired 36\,B/kv \textbf{KV-attention decode} parity across $128\text{K}$--$1\text{M}$ on Tesla T4 ($M=16$ denotes shared-prefix / speculative-tree decoding reading one single shared resident KV cache, not $16$ independent sequences).}
+\label{tab:e50_sass}
+\small
+\begin{tabular}{@{}lrrrrl@{}}
+\toprule
+Kernel / Benchmark & Metric A (\texttt{uip\_raw}) & Metric B ($s_{\mathrm{cn}}$) & Delta / Ratio & Wins & 95\% CI / Note \\
+\midrule
+SASS: K+V pack ($36\,\text{B/kv}$) & 480 insns (2 RCP) & 376 insns (0 RCP) & $-104$ ($-21.7\%$) & --- & SHFL $69\to 64$, MUFU $3\to 1$ \\
+SASS: K-only pack ($18\,\text{B}$) & 336 insns (2 RCP) & 232 insns (0 RCP) & $-104$ ($-31.0\%$) & --- & SHFL $37\to 32$, MUFU $3\to 1$ \\
+Adversarial 1-sparse norm & 113.137 ($11.315\times$) & 11.281 ($1.128\times$) & $10.03\times$ less & --- & $\gamma = 0.90$, true norm 9.999 \\
+\midrule
+Pack K+V 4K / 32K / 128K & 0.1792 / 1.4586 / 6.0318\,ms & 0.1700 / 1.4255 / 5.7894\,ms & 1.0536 / 1.0232 / 1.0419$\times$ & 17/18 & 5/6, 6/6, 6/6 \\
+Pack K+V 512K / 1M & 24.5711 / 50.1228\,ms & 23.5847 / 49.0737\,ms & 1.0418 / 1.0211$\times$ & 12/12 & Total 29/30 wins \\
+Pack K-only 4K / 128K / 1M & 0.1000 / 3.4284 / 29.0530\,ms & 0.0882 / 3.0802 / 26.3685\,ms & 1.1339 / 1.1131 / 1.1024$\times$ & 18/18 & Total 30/30 wins \\
+\midrule
+Decode 128K $M=1$ / $M=16$ & 0.8089 / 1.6578\,ms & 0.8087 / 1.6568\,ms & 1.0002 / 1.0005$\times$ & --- & Proj 38.64 / 301.78 tok/s \\
+Decode 512K $M=1$ / $M=16$ & 3.2113 / 6.4819\,ms & 3.2133 / 6.4756\,ms & 0.9994 / 1.0012$\times$ & --- & Proj 9.73 / 77.21 tok/s \\
+Decode 1M $M=1$ / $M=16$ & 6.5770 / 13.2585\,ms & 6.4245 / 13.2437\,ms & 1.0237 / 1.0012$\times$ & --- & Proj 4.86 / 37.75 tok/s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{64-Layer Real-LLM Parity and End-to-End Compiled-Kernel 4K PPL Rescue}
+\label{sec:e50_llm}
+
+Closing the kernel-vs-simulation gap left open in Publication~\#4~\cite{boyle_pub04_turing_512k_2026}, \texttt{E50} Suite~3 runs the compiled $s_{\mathrm{cn}}$ and $s_{\mathrm{uip\_raw}}$ CUDA kernels inside live PyTorch inference across all $28$ layers of \texttt{Qwen2.5-1.5B-Instruct} and all $36$ layers of \texttt{Qwen2.5-3B-Instruct} ($64$ real layers total). Across all $64$ layers, both regimes (\texttt{s0r0}, \texttt{s4r64}), and all five arms, the global minimum CUDA-vs-Python output cosine is \textbf{$0.99999803$} (mean $\ge 0.99999987$; lowest arm mean $0.9999998758$ on \texttt{Qwen2.5-3B} \texttt{s4r64} \texttt{cn\_g080}). On end-to-end 4K WikiText-2 evaluation ($8$ windows, $3,840$ prefill $+ 256$ eval tokens $= 2,048$ predictions, \texttt{s4r64} hot window, compiled-kernel hooks invoked on every layer), \texttt{e50\_k1v1\_cn\_g90} rescues perplexity by \textbf{$-9.11$} on \texttt{Qwen2.5-1.5B} ($23.4578 \to 14.3453$, $\Delta\text{NLL} = -0.4918$, $8/8$ windows, $p < 0.0002$; top-1 agreement $+14.31$\,pp) and \textbf{$-3.61$} on \texttt{Qwen2.5-3B} ($15.3740 \to 11.7608$, $\Delta\text{NLL} = -0.2679$, $8/8$ windows, $p < 0.0002$; top-1 agreement $+9.62$\,pp), with consistent $8/8$-window wins reproduced on 2K \texttt{E49}-aligned windows (Table~\ref{tab:e50_llm}). Including the undamped \texttt{e50\_k1v1\_cn\_g100} ($\gamma = 1.0$) ablation control in Table~\ref{tab:e50_llm} cleanly separates the two mechanisms: undamped \texttt{cn\_g100} yields modest 4K gains ($\Delta\text{PPL} = -1.01$, $5/8$ wins, $p = 0.0032$ on \texttt{Qwen2.5-1.5B}; $\Delta\text{PPL} = -0.22$, $5/8$ wins, $p = 0.46$, CI crossing zero on \texttt{Qwen2.5-3B}), transparently attributing the bulk of the 4K PPL rescue to $\gamma = 0.90$ orthogonal-noise damping while $s_{\mathrm{cn}}$ itself eliminates the FP32 division/SASS overhead ($-104$ instructions, $2 \to 0$ \texttt{RCP}) and guarantees $10.03\times$ adversarial 1-sparse blowup suppression.
+
+\begin{table}[t]
+\centering
+\caption{\texttt{E50} Suite~3 compiled-kernel real-LLM audit across all $64$ layers of \texttt{Qwen2.5-1.5B} (28L) and \texttt{Qwen2.5-3B} (36L): global minimum CUDA-vs-Python cosine $0.99999803$ and end-to-end 4K / 2K WikiText-2 PPL rescue ($8$ windows each, \texttt{s4r64}), including the undamped \texttt{e50\_k1v1\_cn\_g100} ($\gamma=1.0$) ablation control.}
+\label{tab:e50_llm}
+\small
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Model / Context & Arm & PPL & $\Delta$PPL vs.\ Raw & $\Delta$NLL & KL & Top-1 (\%) & Wins vs.\ Raw \\
+\midrule
+\texttt{Qwen2.5-1.5B} 4K & \texttt{fp16\_ref} & 10.3579 & --- & 0.00000 & 0.00000 & 100.00 & --- \\
+ & \texttt{neg\_ctrl\_zero\_cold} & 18.6256 & --- & 0.58679 & 0.58294 & 72.46 & --- \\
+ & \texttt{e50\_k1v1\_uip\_raw} & 23.4578 & 0.0000 & 0.81745 & 0.80746 & 60.69 & --- \\
+ & \texttt{e50\_k1v1\_cn\_g100} & 22.4510 & $-1.0068$ & 0.77358 & 0.76697 & 62.11 & 5/8 ($p=0.0032$) \\
+ & \texttt{e50\_k1v1\_cn\_g95} & 16.1226 & $-7.3352$ & 0.44247 & 0.43659 & 69.92 & 8/8 ($p<0.0002$) \\
+ & \texttt{e50\_k1v1\_cn\_g90} & 14.3453 & $-9.1125$ & 0.32567 & 0.32048 & 75.00 & 8/8 ($p<0.0002$) \\
+\midrule
+\texttt{Qwen2.5-1.5B} 2K & \texttt{fp16\_ref} & 8.4892 & --- & 0.00000 & 0.00000 & 100.00 & --- \\
+ & \texttt{e50\_k1v1\_uip\_raw} & 17.1432 & 0.0000 & 0.70281 & 0.69219 & 63.48 & --- \\
+ & \texttt{e50\_k1v1\_cn\_g90} & 11.5249 & $-5.6183$ & 0.30572 & 0.30273 & 75.83 & 8/8 ($p<0.0002$) \\
+\midrule
+\texttt{Qwen2.5-3B} 4K & \texttt{fp16\_ref} & 8.7302 & --- & 0.00000 & 0.00000 & 100.00 & --- \\
+ & \texttt{neg\_ctrl\_zero\_cold} & 16.3487 & --- & 0.62735 & 0.65461 & 70.65 & --- \\
+ & \texttt{e50\_k1v1\_uip\_raw} & 15.3740 & 0.0000 & 0.56589 & 0.55927 & 66.89 & --- \\
+ & \texttt{e50\_k1v1\_cn\_g100} & 15.1533 & $-0.2208$ & 0.55142 & 0.54005 & 68.60 & 5/8 ($p=0.46$, CI crosses 0) \\
+ & \texttt{e50\_k1v1\_cn\_g95} & 12.6152 & $-2.7588$ & 0.36811 & 0.35782 & 74.02 & 8/8 ($p<0.0002$) \\
+ & \texttt{e50\_k1v1\_cn\_g90} & 11.7608 & $-3.6132$ & 0.29798 & 0.29798 & 76.51 & 8/8 ($p<0.0002$) \\
+\midrule
+\texttt{Qwen2.5-3B} 2K & \texttt{fp16\_ref} & 7.7160 & --- & 0.00000 & 0.00000 & 100.00 & --- \\
+ & \texttt{e50\_k1v1\_uip\_raw} & 11.5965 & 0.0000 & 0.40741 & 0.44206 & 71.24 & --- \\
+ & \texttt{e50\_k1v1\_cn\_g90} & 10.3946 & $-1.2019$ & 0.29799 & 0.30955 & 76.86 & 8/8 ($p<0.0002$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Related Work and Threats to Validity}
+\label{sec:related_threats}
+
+\paragraph{Related Work.}
+KIVI~\cite{liu2024kivi} and KVQuant~\cite{hooper2024kvquant} pioneer asymmetric per-channel/per-token sub-4-bit KV quantization without orthogonal rotations; StreamingLLM~\cite{xiao2024streamingllm} establishes the importance of attention sinks; FlashAttention-2~\cite{dao2024flashattention2} introduces the tiled online-softmax formulation adapted in our \texttt{sm\_75} split-K kernels. Unbiased rotated inner-product quantization stems from EDEN~\cite{vargaftik2022eden} and RaBitQ~\cite{gao2024rabitq}, recently extended to KV caches by QJL~\cite{zandieh2025qjl}, TurboQuant~\cite{zandieh2025turboquant}, and RaBitQCache~\cite{li2026rabitqcache}. Complementing these algorithms, our work (1) exposes the $D=64$ / high-$\sigma_\perp$ breakdown of naive 1-bit UIP via Proposition~\ref{prop:sigma_perp}, (2) proves AM-GM first-order cancellation so Single-$L_2$-Norm $s_{\mathrm{cn}}$ eliminates $L_1$ reductions and FP32 divisions entirely, and (3) delivers verified zero-spill \texttt{sm\_75} \texttt{K3V2} ($512\text{K}$) and $s_{\mathrm{cn}}$ \texttt{K1V1} ($1\text{M}$) CUDA kernels on legacy Turing hardware.
+
+\paragraph{Threats to Validity and Honest Limitations.}
+\begin{enumerate}
+  \item \textbf{Real-LLM quality remains bounded to $\le 8\text{K}$ context:} WikiText-2 PPL ($2\text{K}$/$4\text{K}$) and NIAH ($4\text{K}$/$8\text{K}$) are measured on real checkpoints, whereas $512\text{K}$ (\texttt{E47}) and $1\text{M}$ (\texttt{E42}, \texttt{E50}) residency benchmarks execute compiled CUDA kernels over synthetic 32-layer KV tensors under shared-prefix / speculative-tree decoding ($M=16$ reading one single shared resident KV cache, not $16$ independent sequences; \texttt{E42}/\texttt{E50} measure 32L KV-attention decode while \texttt{E47} measures full 32L transformer decode).
+  \item \textbf{1-bit quality ceiling on $D=64$ and $H_{\mathrm{kv}}=2$:} Even with optimal damping, 1-bit \texttt{K1V1} does not rescue NIAH on $D=64$ \texttt{Llama-3.2-1B} ($\le 3/60 = 5.0\%$ in \texttt{E48}) and remains below FP16 on $H_{\mathrm{kv}}=2$ \texttt{Qwen2.5} ($31.67\%$ on 1.5B with \texttt{cn\_g90}; $46.15\%$ on 3B with \texttt{eb50\_g95} and $42.31\%$ with \texttt{cn\_g90} in \texttt{E49}). Whenever VRAM permits $84\,\text{B/kv}$, \texttt{K3V2} ($100\%$ NIAH across all four models in \texttt{E43b}--\texttt{E46} PyTorch simulations: $100/100$, $60/60$, $60/60$, $60/60$; compiled \texttt{sm\_75} kernel/attention/layer execution, exact \texttt{K3}/\texttt{V2} integer packing ($0$ bit errors), and fused-attention parity ($\cos = 1.0000000$, \texttt{max\_abs\_err} $7.83\times 10^{-5}$ to $1.27\times 10^{-3}$ vs.\ dequantized FP32 across all $10$ layer-regime combinations) validated on \texttt{Qwen2.5-1.5B} in \texttt{E47} with $40/40$ KL/RMSE wins) is strictly preferable to 1-bit \texttt{K1V1}.
+  \item \textbf{Untied FP16 embeddings excluded in \texttt{E47}/\texttt{E50}:} Full-precision \texttt{embed\_tokens} $+$ \texttt{lm\_head} ($2,004.0$\,MiB for Llama-3-8B) exceed the remaining free VRAM on a single 16\,GiB T4 at $512\text{K}$ \texttt{K3V2} ($575.8$\,MiB free) and $1\text{M}$ \texttt{K1V1} ($1,477.8$\,MiB free), requiring W4 embeddings ($532.31$\,MiB, proven live in \texttt{E42}) or CPU-resident \texttt{embed\_tokens} lookup ($8$\,KiB/step).
+  \item \textbf{Sequential live-32L thermal drift and ABBA telemetry in \texttt{E47}:} \texttt{E47}'s sequential live-32L \texttt{K2V3} arm experienced $85^\circ\text{C}$ thermal throttling ($616.8$\,MHz); all speed comparisons between \texttt{K3V2} and \texttt{K2V3} therefore rely exclusively on the $16/16$ paired ABBA sweep (post-$62^\circ\text{C}$ burn-in, \texttt{temp\_c\_max} $63$--$81^\circ\text{C}$ matched within $\le 1^\circ\text{C}$ per pair, while noting transparently that \texttt{K3V2} ran at higher mean \texttt{sm\_clock\_mhz} in $14/16$ pairs under the $70$\,W cap).
+\end{enumerate}
+
+\section{Frozen 11-Receipt Audit and Cryptographic Provenance Registry}
+\label{sec:provenance}
+
+Tables~\ref{tab:registry} and~\ref{tab:sha256} record all 11 verbatim self-sealed Tesla T4 receipts bundled in \texttt{receipts/} and indexed in \texttt{MANIFEST.json}. All 11 canonical receipt seals, \texttt{MANIFEST.json} byte/SHA-256 records, all 12 tables across both \texttt{main.tex} and \texttt{paper.md}, BibTeX/LaTeX citation bijection, and headline numerical claims and mandatory disclosures across \texttt{main.tex}, \texttt{paper.md}, \texttt{README.md}, and \texttt{.zenodo.json} are verified offline by our zero-dependency stdlib verifier \texttt{scripts/verify\_paper\_claims\_v1.py} (zero bare \texttt{assert}s, passing under both \texttt{python3 -B} and \texttt{python3 -B -O}).
+
+\begin{table}[t]
+\centering
+\caption{Frozen 11-receipt live Tesla T4 audit registry (\texttt{E42}--\texttt{E50}, all executed on driver \texttt{580.82.07} under 70\,W cap).}
+\label{tab:registry}
+\scriptsize
+\begin{tabular}{@{}llllrr@{}}
+\toprule
+Exp & Receipt Filename & UTC Timestamp & PTXAS / Runtime Spills & Wall (s) & Status \\
+\midrule
+E42 & \texttt{e42\_1bit\_unbiased\_1m\_t4\_receipt.json} & 2026-12-25T20:57:03Z & 20 (0 spills) & 251.33 & OK \\
+E43 & \texttt{e43\_real\_llm\_kv\_validation\_t4\_receipt.json} & 2026-12-25T19:54:36Z & PyTorch (0 PTX) & 482.18 & OK \\
+E43b & \texttt{e43b\_real\_llm\_ablation\_ci\_t4\_receipt.json} & 2026-12-25T20:16:20Z & PyTorch (0 PTX) & 586.01 & OK \\
+E44 & \texttt{e44\_llama32\_3b\_kv\_t4\_receipt.json} & 2026-12-25T20:55:05Z & PyTorch (0 PTX) & 696.41 & OK \\
+E45 & \texttt{e45\_qwen25\_3b\_kv\_t4\_receipt.json} & 2026-12-25T21:12:35Z & PyTorch (0 PTX) & 581.69 & OK \\
+E46 & \texttt{e46\_llama32\_1b\_d64\_kv\_t4\_receipt.json} & 2026-12-25T21:25:22Z & PyTorch (0 PTX) & 328.66 & OK \\
+E47 & \texttt{e47\_k3v2\_512k\_sm75\_t4\_receipt.json} & 2026-12-25T22:08:30Z..22:14:26Z & 50 PTX / 40 RT (0 spills) & 356.33 & COMPLETE \\
+E48 & \texttt{e48\_uip\_det\_eb\_rescue\_t4\_receipt.json} & 2026-12-25T22:04:48Z & PyTorch (0 PTX) & 766.92 & OK \\
+E49 & \texttt{e49\_damped\_amgm\_1bit\_pareto\_t4\_receipt.json} & 2026-12-25T22:30:27Z & PyTorch (0 PTX) & 790.11 & OK \\
+E49b & \texttt{e49\_llama32\_3b\_n60\_supplement\_t4\_receipt.json} & 2026-12-25T22:50:47Z & PyTorch (0 PTX) & 443.70 & OK \\
+E50 & \texttt{e50\_k1v1\_cn\_1m\_sm75\_t4\_receipt.json} & 2026-12-25T23:33:47Z & 19 PTX / 19 RT (0 spills) & 241.24 & OK \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Exact cryptographic provenance registry: all 11 canonical \texttt{receipt\_sha256} self-seals, \texttt{script\_sha256}, and \texttt{cuda\_source\_sha256} digests ($24$ unique SHA-256 digests; \texttt{E50} recorded \texttt{script\_sha256\_source = "cuda\_src\_fallback"}, falling back to the embedded CUDA source digest rather than a separate Python driver hash).}
+\label{tab:sha256}
+\tiny
+\begin{tabular}{@{}llll@{}}
+\toprule
+Exp & Canonical \texttt{receipt\_sha256} & \texttt{script\_sha256} & \texttt{cuda\_source\_sha256} \\
+\midrule
+E42 & \texttt{1a14b3ad7ed6e2a469b0ebf59c30475c8ee0ec33cf33d8d62fd2b738cb32e79b} & \texttt{972424b02447bfa60166d41395769eb0db4806caece62c3aba882fde3b273692} & \texttt{a16b53f3ee5d68d8d189f1b96e3be2e954e20484c3ce8af0ac19d0a029dfcfa6} \\
+E43 & \texttt{c6ee7824975be9135f47d41434f2475684741260adffc0311f97a8a4696b555d} & \texttt{5ecbb8abd68c369c8fec0886cffefbe52e6a37300215939da629a3ca3b3a72fb} & --- \\
+E43b & \texttt{0016c4554c24cc83eee3297eaa8b5d04a11dc4aa75f8aefbe918583aaa003a36} & \texttt{4ac6b73da3e13bae6873eff236ad75b9d8f85e6f58be58136df7f98a11dc1893} & --- \\
+E44 & \texttt{7673536cf7a75e0ef7d0e85f1b4d15b1728a70a05d6d5c272298cf8f773c2f49} & \texttt{95e3c82c1178116227e2f17a29c58e9d58757579bd629c874bf13abfb7098331} & --- \\
+E45 & \texttt{8d2362c07e50917b9ba48c1701f41673db61f89a3ad4fa55bbed6d016ca9a1fe} & \texttt{90d84ae27dbe6555e22f864c671fce15dbf58f4d47f3c4809a45a8f54e071213} & --- \\
+E46 & \texttt{a7bacde5beb71159a066cf215e6a9d85fa80f755bd897a2c7fc723d34ebaff39} & \texttt{ed6f11c8a0497aa2c40e99a83f615124f787b901317639909d188994e0fba6d9} & --- \\
+E47 & \texttt{b9f57e0fc1b6f805f8b1c589664962854458602b7044a602bd5c4e9a9d6bf976} & \texttt{9911de34598074ea83456fa1a3b25d47864712b33a766e42e3f026fc2dc41018} & \texttt{6a5dd3d01ab4d4ce7b3d3664f9e8533a81d0c5eccb897fae35ad9c395948a865} \\
+E48 & \texttt{8cd2d0c8e1a1af2367d4dc5f473d86f0de4d9cb80ff50ed39cbd0409ef95f2c1} & \texttt{1b115378175b631c4423a6d35f69993e12cc81dd607606bab9449472fb596e3f} & --- \\
+E49 & \texttt{ac3cc1133c2ec569cc456f3499fc35f67ba8a51078e0d165209082ab39a8b8d0} & \texttt{090715f96d35b1003b0b66a01877033d119622889580c2ffe118a0a58b4c5458} & --- \\
+E49b & \texttt{52a51b26e7a6389d9d3d7ec81fb5776f8abdd6c429cab9df6f28aceee82f34b7} & \texttt{e79a0af53ff8a715349b93955a46611d8b7c848b9049e0e72492166c6053bf98} & --- \\
+E50 & \texttt{83c2d45561087371eb3c10ebfec15e3f40df8bdd11593d7f66d236b9d9e461fa} & \texttt{9b96f0772ca20e28afde1b7956aa9bb167689df6ca59e6be8385b3b9d5992e57} & \texttt{9b96f0772ca20e28afde1b7956aa9bb167689df6ca59e6be8385b3b9d5992e57} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

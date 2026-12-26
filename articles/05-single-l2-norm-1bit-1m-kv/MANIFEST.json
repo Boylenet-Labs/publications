@@ -1,0 +1,141 @@
+{
+  "schema": "boylenet.labs.receipt_manifest.v1",
+  "bundle": "articles/05-single-l2-norm-1bit-1m-kv",
+  "recorded_date_utc": "2026-12-25",
+  "primary_receipt_count": 11,
+  "total_receipt_files": 11,
+  "files": [
+    {
+      "experiment": "E42",
+      "role": "primary_kernel_and_llm_receipt",
+      "local_path": "receipts/e42_1bit_unbiased_1m_t4_receipt.json",
+      "bytes": 108337,
+      "sha256": "20ccfb623cb3db46a886aa067ce461e3e7bf266696967d1ec4be62286ae7d328",
+      "canonical_receipt_sha256": "1a14b3ad7ed6e2a469b0ebf59c30475c8ee0ec33cf33d8d62fd2b738cb32e79b",
+      "script_sha256": "972424b02447bfa60166d41395769eb0db4806caece62c3aba882fde3b273692",
+      "cuda_source_sha256": "a16b53f3ee5d68d8d189f1b96e3be2e954e20484c3ce8af0ac19d0a029dfcfa6",
+      "status": "OK",
+      "description": "Live 32-layer 1M-token 1-bit K1V1 (36 B/kv) synthetic residency and 32L KV-attention decode on Tesla T4 (shared-prefix M=1,4,8,16 reading one single 9.6637 GB KV cache; 14,420.2/15,360.0 MiB NVML, 20/20 zero-spill PTXAS), 6x 14,912.7 MiB cudaMemGetInfo readings, and Qwen2.5-1.5B hybrid 1-bit noise floor"
+    },
+    {
+      "experiment": "E43",
+      "role": "primary_real_llm_receipt",
+      "local_path": "receipts/e43_real_llm_kv_validation_t4_receipt.json",
+      "bytes": 233094,
+      "sha256": "7569af0ee77f47d8c214100cdf8882cb23ffa8ce5f73ebacd2bea6d221256279",
+      "canonical_receipt_sha256": "c6ee7824975be9135f47d41434f2475684741260adffc0311f97a8a4696b555d",
+      "script_sha256": "5ecbb8abd68c369c8fec0886cffefbe52e6a37300215939da629a3ca3b3a72fb",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "25-arm Qwen2.5-1.5B-Instruct real-LLM diagnostic sweep: Layer-0 k_proj.bias (norm 821.164, 41.72x inflation), softmax-invariant K - mu_k (85x-377x 4K KL reduction; 1.66x-1.81x Suite A L1 reduction), and s4r64 sink+recent rescue"
+    },
+    {
+      "experiment": "E43b",
+      "role": "primary_real_llm_receipt",
+      "local_path": "receipts/e43b_real_llm_ablation_ci_t4_receipt.json",
+      "bytes": 251498,
+      "sha256": "794a062096fae19e706506f1af8f72f1728614a7463d099f2bbd195b3730991a",
+      "canonical_receipt_sha256": "0016c4554c24cc83eee3297eaa8b5d04a11dc4aa75f8aefbe918583aaa003a36",
+      "script_sha256": "4ac6b73da3e13bae6873eff236ad75b9d8f85e6f58be58136df7f98a11dc1893",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "18-arm Qwen2.5-1.5B-Instruct 16-window WikiText-2 PPL (4,096 eval tokens, 10k bootstrap CIs), 100-trial 4K/8K NIAH, and byte-iso 84 B/kv K3V2 vs K2V3 asymmetry discovery (1.91x UIP / 2.34x MMSE KL reduction)"
+    },
+    {
+      "experiment": "E44",
+      "role": "primary_real_llm_factorial_receipt",
+      "local_path": "receipts/e44_llama32_3b_kv_t4_receipt.json",
+      "bytes": 131585,
+      "sha256": "8a629bf504163136712c117d62c79696e803f928dfc8d027dbe2dd1882d3b16b",
+      "canonical_receipt_sha256": "7673536cf7a75e0ef7d0e85f1b4d15b1728a70a05d6d5c272298cf8f773c2f49",
+      "script_sha256": "95e3c82c1178116227e2f17a29c58e9d58757579bd629c874bf13abfb7098331",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "2x2 factorial (bias-free, D=128, H_kv=8): Llama-3.2-3B-Instruct 16-window WikiText-2 PPL and 60-trial 4K/8K NIAH confirming K3V2 dominance and 53/60 (88.3%) 1-bit UIP NIAH vs 0/60 L2"
+    },
+    {
+      "experiment": "E45",
+      "role": "primary_real_llm_factorial_receipt",
+      "local_path": "receipts/e45_qwen25_3b_kv_t4_receipt.json",
+      "bytes": 154590,
+      "sha256": "112685453e165d931cb914628dd8b4b010faf0fc8234a8cb846c2a9413e21133",
+      "canonical_receipt_sha256": "8d2362c07e50917b9ba48c1701f41673db61f89a3ad4fa55bbed6d016ca9a1fe",
+      "script_sha256": "90d84ae27dbe6555e22f864c671fce15dbf58f4d47f3c4809a45a8f54e071213",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "2x2 factorial (biased Layer-0 norm 245.448, D=128, H_kv=2): Qwen2.5-3B-Instruct 16-window WikiText-2 PPL (K-mc 87.8x/137.7x KL cut) and 60-trial 4K/8K NIAH (12/60 1-bit UIP vs 0/60 L2)"
+    },
+    {
+      "experiment": "E46",
+      "role": "primary_real_llm_factorial_receipt",
+      "local_path": "receipts/e46_llama32_1b_d64_kv_t4_receipt.json",
+      "bytes": 138780,
+      "sha256": "16dadf613c9c06fd0088ac20c3b02f2aff435c35adaf7b05eb1d4cf14ae3f1a3",
+      "canonical_receipt_sha256": "a7bacde5beb71159a066cf215e6a9d85fa80f755bd897a2c7fc723d34ebaff39",
+      "script_sha256": "ed6f11c8a0497aa2c40e99a83f615124f787b901317639909d188994e0fba6d9",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "2x2 factorial (bias-free, D=64, H_kv=8): Llama-3.2-1B-Instruct confirming K3V2 dominance (3.14x UIP / 3.29x MMSE KL cut) and exposing 1-bit UIP division-singularity collapse (PPL 115.965 vs L2 19.579, 3/60 NIAH)"
+    },
+    {
+      "experiment": "E47",
+      "role": "primary_kernel_and_llm_receipt",
+      "local_path": "receipts/e47_k3v2_512k_sm75_t4_receipt.json",
+      "bytes": 112979,
+      "sha256": "2c6debf68d03f6aa3bf90b3af79fe3a7ff0d9725a9497f919f35e8cfe6f06358",
+      "canonical_receipt_sha256": "b9f57e0fc1b6f805f8b1c589664962854458602b7044a602bd5c4e9a9d6bf976",
+      "script_sha256": "9911de34598074ea83456fa1a3b25d47864712b33a766e42e3f026fc2dc41018",
+      "cuda_source_sha256": "6a5dd3d01ab4d4ce7b3d3664f9e8533a81d0c5eccb897fae35ad9c395948a865",
+      "status": "COMPLETE",
+      "description": "Compiled sm_75 K3V2 (84 B/kv) 512K double victory: 50/50 PTXAS & 40/40 runtime zero spills, +1.55%-+5.45% faster (16/16 paired ABBA wins, 63-81 C within <=1 C per pair), 3.72x/4.37x lower Softmax KL on real Qwen2.5-1.5B 4K states (40/40 wins; exact K3/V2 integer packing with 0 bit errors; fused-attention cos=1.0000000, max_abs_err 7.83e-5 to 1.27e-3 across all 10 layer-regime combinations), live 32L 512K full-layer decode in 14,784.2 MiB NVML (69.33 tok/s shared-prefix M=16 over single 10.5 GiB KV cache)"
+    },
+    {
+      "experiment": "E48",
+      "role": "primary_theory_and_llm_receipt",
+      "local_path": "receipts/e48_uip_det_eb_rescue_t4_receipt.json",
+      "bytes": 295971,
+      "sha256": "92f4e8ab8486a7cfbe129e7fb92f1e9b19fdf913f0e9b4296097a2607b37230f",
+      "canonical_receipt_sha256": "8cd2d0c8e1a1af2367d4dc5f473d86f0de4d9cb80ff50ed39cbd0409ef95f2c1",
+      "script_sha256": "1b115378175b631c4423a6d35f69993e12cc81dd607606bab9449472fb596e3f",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "Closed-form orthogonal logit-noise law sigma_perp = sqrt(pi/2-1)*q_rms*k_mc_rms (97.5%-99.4% match across 3 models), falsification of naive uip_det (Llama-3.2-1B PPL 120.145 vs uip_raw 115.754), and AM-GM uip_eb50 + damped gain discovery"
+    },
+    {
+      "experiment": "E49",
+      "role": "primary_theory_and_llm_receipt",
+      "local_path": "receipts/e49_damped_amgm_1bit_pareto_t4_receipt.json",
+      "bytes": 348141,
+      "sha256": "f5c901b0619981eb7ab0e59fc8f77ea40362cf85793ad8a498b94bc373789982",
+      "canonical_receipt_sha256": "ac3cc1133c2ec569cc456f3499fc35f67ba8a51078e0d165209082ab39a8b8d0",
+      "script_sha256": "090715f96d35b1003b0b66a01877033d119622889580c2ffe118a0a58b4c5458",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "Single-L2-Norm s_cn vs AM-GM s_eb50 Pareto sweep across 3 D=128 models (0/132 discordant NIAH trials), monotonic gamma*(sigma_perp) law, and Qwen2.5-3B NIAH rescue: eb50_g95 1.71x (14/52 -> 24/52, p=0.00635) and measured cn_g90 1.57x (22/52, p=0.0386; cn_g95 was not evaluated on Qwen2.5-3B NIAH/PPL in E49, only E49 geometry)"
+    },
+    {
+      "experiment": "E49b",
+      "role": "primary_supplement_receipt",
+      "local_path": "receipts/e49_llama32_3b_n60_supplement_t4_receipt.json",
+      "bytes": 114498,
+      "sha256": "61b792b842ba1e8ff262583467b9c06e50df09ee8d89b0b7bae0e73f09571a90",
+      "canonical_receipt_sha256": "52a51b26e7a6389d9d3d7ec81fb5776f8abdd6c429cab9df6f28aceee82f34b7",
+      "script_sha256": "e79a0af53ff8a715349b93955a46611d8b7c848b9049e0e72492166c6053bf98",
+      "cuda_source_sha256": null,
+      "status": "OK",
+      "description": "Full N=60 Llama-3.2-3B-Instruct confirmation: s_cn_g95 vs s_eb50_g95 (0/60 discordant) and s_cn_g90 vs s_eb50_g90 (0/60 discordant) completing 0/252 total discordance, with 48/60 vs 50/60 uip_raw NIAH (p=0.6875) and -0.431 PPL gain"
+    },
+    {
+      "experiment": "E50",
+      "role": "primary_kernel_and_llm_receipt",
+      "local_path": "receipts/e50_k1v1_cn_1m_sm75_t4_receipt.json",
+      "bytes": 99434,
+      "sha256": "9c5dfd9f41df48f43c916d2efd3f6cd976312443b3028064151a136edb6a17bb",
+      "canonical_receipt_sha256": "83c2d45561087371eb3c10ebfec15e3f40df8bdd11593d7f66d236b9d9e461fa",
+      "script_sha256": "9b96f0772ca20e28afde1b7956aa9bb167689df6ca59e6be8385b3b9d5992e57",
+      "cuda_source_sha256": "9b96f0772ca20e28afde1b7956aa9bb167689df6ca59e6be8385b3b9d5992e57",
+      "status": "OK",
+      "description": "Compiled sm_75 1M-token Single-L2-Norm s_cn CUDA kernel (exact 36 B/kv E42 byte-iso, 19/19 zero-spill, -104 SASS insns, 2->0 FP32 RCP, 29/30 K+V & 30/30 K-only pack wins, 3.92x faster like-for-like 32L 1M KV-attention decode at shared-prefix M=16 at 37.72 tok/s over single 9.6637 GB KV cache in 13,880.2 MiB NVML, 10.03x 1-sparse blowup suppression, min cos 0.99999803 across 64 real layers, -9.11 & -3.61 4K PPL rescue via cn_g90 across 8/8 windows each vs. undamped cn_g100 -1.01/-0.22; script_sha256_source=cuda_src_fallback)"
+    }
+  ]
+}

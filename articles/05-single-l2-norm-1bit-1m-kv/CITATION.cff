@@ -1,0 +1,45 @@
+# Citation File Format (CFF) 1.2.0
+cff-version: 1.2.0
+title: "Boylenet Pub #5 Companion Bundle: Single-L2-Norm 1-Bit and Asymmetric Sub-3-Bit KV-Cache Compression on Turing SM75 (E42-E50)"
+message: "If you cite this research article, its 11 frozen live Tesla T4 receipts, or its automated verification suite, please use preferred-citation below."
+type: software
+authors:
+  - family-names: Boyle
+    given-names: Matthew
+    email: 132790785+mcboyle@users.noreply.github.com
+    affiliation: "Boylenet Labs"
+date-released: "2026-12-25"
+version: "1.0.0"
+license: Apache-2.0
+repository-code: "https://github.com/Boylenet-Labs/publications"
+url: "https://github.com/Boylenet-Labs/publications/tree/main/articles/05-single-l2-norm-1bit-1m-kv"
+abstract: "Reproducible archival bundle for Boylenet Labs Publication #5 synthesizing the live NVIDIA Turing (sm_75, 70 W Tesla T4) KV-cache compression campaign across 11 self-sealed JSON receipts (E42-E50). Proves the closed-form orthogonal logit-noise phase-transition law sigma_perp = sqrt(pi/2 - 1) * q_rms * k_mc_rms (97.5%-99.4% match across 3 real LLMs), falsifies naive deterministic-constant 1-bit UIP scaling (uip_det), proves Single-L2-Norm scaling s_cn = gamma * sqrt(pi/2) * ||k_mc||_2 / sqrt(D) is second-order equivalent to AM-GM empirical-Bayes s_eb50 (0/252 discordant NIAH trials across 3 models) while eliminating all L1 reductions and FP32 divisions (2 -> 0 RCP, -104 SASS instructions), and ships compiled zero-spill sm_75 CUDA kernels for both 84 B/kv K3V2 (50/50 PTXAS + 40/40 runtime zero spills, 16/16 paired ABBA wins across 63-81 C within <=1 C per pair, 3.72x-4.37x lower Softmax KL on 40/40 real 4K states, live 32L 512K full-layer transformer decode over synthetic residency in 14,784.2 MiB NVML) and exact 36 B/kv E42 byte-iso 1-bit s_cn K1V1 (19/19 zero-spill, 29/30 K+V and 30/30 K-only pack wins, 3.92x faster like-for-like 32L 1M KV-attention decode at shared-prefix M=16 at 37.72 tok/s in 13,880.2 MiB NVML, 10.03x adversarial 1-sparse suppression, min cos 0.99999803 across 64 real layers, and -9.11 / -3.61 compiled-kernel 4K WikiText-2 PPL rescue via gamma=0.90 damping across 8/8 windows each). Explicitly defines M=16 (and E42 M=4/8/16) as shared-prefix / speculative-tree decoding reading one single shared resident KV cache (not M independent sequences), separates projected 32L (1 layer x 32) from live 32L synthetic-residency throughput and KV-attention vs. full-layer decode, and discloses excluded 2,004.0 MiB untied FP16 embeddings."
+keywords:
+  - turing
+  - sm_75
+  - tesla-t4
+  - kv-cache
+  - 1-bit-quantization
+  - single-l2-norm
+  - asymmetric-quantization
+  - k3v2
+  - hadamard-rotation
+  - zero-spill-cuda
+  - 1m-context
+  - 512k-context
+  - reproducibility
+preferred-citation:
+  type: report
+  title: "Single-L2-Norm 1-Bit and Asymmetric Sub-3-Bit KV-Cache Compression on Turing SM75: Eliminating the Division Singularity Across 1M-Token Residency and Real LLMs"
+  authors:
+    - family-names: Boyle
+      given-names: Matthew
+      email: 132790785+mcboyle@users.noreply.github.com
+      affiliation: "Boylenet Labs"
+  institution:
+    name: "Boylenet Labs"
+  year: 2026
+  month: 12
+  date-released: "2026-12-25"
+  version: "1.0.0"
+  url: "https://github.com/Boylenet-Labs/publications/tree/main/articles/05-single-l2-norm-1bit-1m-kv"
