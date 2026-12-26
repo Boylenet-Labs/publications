@@ -1,0 +1,22 @@
+[project]
+name = "boylenet-pub05-single-l2-norm-1bit-1m-kv"
+version = "1.0.0"
+description = "Reproducible companion bundle for Boylenet Labs Publication #5: Single-L2-Norm 1-Bit and Asymmetric Sub-3-Bit KV-Cache Compression on Turing SM75 (E42-E50)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.11"
+authors = [
+  { name = "Matthew Boyle", email = "132790785+mcboyle@users.noreply.github.com" },
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM"]
+ignore = ["E501"]

@@ -1,0 +1,107 @@
+{
+  "title": "Single-L2-Norm 1-Bit and Asymmetric Sub-3-Bit KV-Cache Compression on Turing SM75: Eliminating the Division Singularity Across 1M-Token Residency and Real LLMs",
+  "upload_type": "publication",
+  "publication_type": "report",
+  "publication_date": "2026-12-25",
+  "version": "1.0.0",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "creators": [
+    {
+      "name": "Boyle, Matthew",
+      "affiliation": "Boylenet Labs"
+    }
+  ],
+  "description": "Reproducible research archive for Boylenet Labs Publication #5 synthesizing our self-sealed live NVIDIA Turing (sm_75, 70 W Tesla T4, 15,360.0 MiB NVML / 14,912.7 MiB cudaMemGetInfo on driver 580.82.07) KV-cache compression campaign across 11 verbatim JSON receipts (E42, E43, E43b, E44, E45, E46, E47, E48, E49, E49b, E50). Establishes: (1) a 2x2 real-LLM architectural factorial across Qwen2.5-1.5B (Layer-0 k_proj.bias norm 821.164), Qwen2.5-3B, Llama-3.2-3B, and Llama-3.2-1B (D=64) proving K3V2 beats byte-iso K2V3 across all 4 models and exposing the 1-bit uip_raw division singularity (Llama-3.2-1B PPL 115.965 in E46 / 115.754 in E48); (2) compiled sm_75 84 B/kv K3V2 (E47: 50/50 PTXAS + 40/40 runtime zero spills, +1.55%-+5.45% faster across 16/16 paired ABBA wins spanning 63-81 C within <=1 C per pair, 3.72x/4.37x lower Softmax KL on 40/40 real Qwen2.5-1.5B 4K states (exact K3/V2 integer packing with 0 bit errors; fused-attention cos=1.0000000, max_abs_err 7.83e-5 to 1.27e-3 across all 10 layer-regime combinations), full 32-layer transformer decode projected 32L (1 layer x 32) 8.11 tok/s M=1 / 69.57 tok/s shared-prefix M=16 vs. live 32L synthetic-residency 7.80 / 69.33 tok/s reading one single shared 10.5 GiB KV cache in 14,784.2 / 15,360.0 MiB NVML excluding untied 2,004.0 MiB FP16 embeddings); (3) closed-form orthogonal logit-noise phase-transition law sigma_perp = sqrt(pi/2 - 1) * q_rms * k_mc_rms (97.5%-99.4% match across 3 models), falsification of naive uip_det (Llama-3.2-1B PPL 120.145), and second-order equivalence of Single-L2-Norm s_cn = gamma * sqrt(pi/2) * ||k_mc||_2 / sqrt(D) to AM-GM s_eb50 (0/252 discordant NIAH trials across 3 models; Qwen2.5-3B eb50_g95 1.71x NIAH rescue 24/52 = 46.15% p=0.00635 and measured cn_g90 1.57x 22/52 = 42.31% p=0.0386, cn_g95 was not evaluated on Qwen2.5-3B NIAH/PPL in E49 (only E49 geometry); Llama-3.2-3B full N=60 48/60 vs 50/60 p=0.6875); and (4) compiled sm_75 1M-token s_cn K1V1 CUDA kernels (E50: exact 36 B/kv E42 byte-iso, 19/19 zero-spill, -104 SASS instructions, 2 -> 0 FP32 RCP, 29/30 K+V & 30/30 K-only pack wins, 10.03x 1-sparse blowup suppression, 32-layer KV-attention decode with 32L W4 weights resident: projected 32L (1 layer x 32) 4.86 tok/s M=1 / 37.75 tok/s shared-prefix M=16 vs. live 32L synthetic-residency 4.74 / 37.72 tok/s reading one single shared 9.6637 GB KV cache in 13,880.2 / 15,360.0 MiB NVML — 3.92x faster like-for-like than E42 1M shared-prefix M=16 continuous-Q KV-attention decode at 9.62 tok/s in 14,420.2 MiB NVML with W4 embeddings, where E42 also records 2.38 tok/s M=1 with W4 GEMV — explicitly disclosing excluded 2,004.0 MiB untied FP16 embed_tokens + lm_head, global min CUDA-vs-Python cos 0.99999803 across 64 real layers, and end-to-end compiled-kernel 4K WikiText-2 PPL rescue via gamma=0.90 damping cn_g90 of -9.11 on Qwen2.5-1.5B (23.4578 -> 14.3453) and -3.61 on Qwen2.5-3B (15.3740 -> 11.7608) across 8/8 windows each, vs. undamped cn_g100 -1.01 and -0.22 at 5/8 wins each). Bundles paper/main.tex, paper/references.bib, paper/paper.md, README.md, MANIFEST.json, 11 verbatim self-sealed receipts, stdlib-only verifier scripts/verify_paper_claims_v1.py, pytest suite tests/test_pub05_consistency.py, and SHA256SUMS.",
+  "keywords": [
+    "NVIDIA Turing",
+    "sm_75",
+    "Tesla T4",
+    "KV-cache compression",
+    "1-bit quantization",
+    "single-L2-norm scaling",
+    "division singularity",
+    "asymmetric sub-3-bit K3V2",
+    "Walsh-Hadamard transform",
+    "1M-token residency",
+    "512K residency",
+    "zero-spill CUDA kernels",
+    "reproducible benchmarks",
+    "Boylenet Labs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Boylenet-Labs/publications",
+      "relation": "isSupplementTo",
+      "scheme": "url",
+      "resource_type": "software"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2108.08842",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2405.12497",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2606.31519",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2504.19874",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2307.08691",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2402.02750",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2401.18079",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2309.17453",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2406.03482",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2412.15115",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2407.21783",
+      "relation": "references",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    }
+  ],
+  "notes": "Version 1.0.0 publication bundle for Boylenet-Labs/publications. Contains all 11 verbatim self-sealed live Tesla T4 JSON receipts (E42, E43, E43b, E44, E45, E46, E47, E48, E49, E49b, E50). Projected 32L (1 layer x 32) and live 32L synthetic-residency throughput are strictly separated; M=16 (and E42 M=4/8/16) denotes shared-prefix / speculative-tree decoding reading one single shared resident KV cache (not M independent sequences; identical 9.6637 GB read across M=1,4,8,16 in E42 and M=1,16 in E50, single 10.5 GiB 32L KV cache in E47); E42 and E50 live 32L 1M figures measure 32-layer KV-attention decode (with 32L W4 weights resident; E42 also records 2.38 tok/s M=1 adding W4 GEMV) while E47 live 32L 512K measures full 32-layer transformer decode (attention + W4 projections); untied Llama-3-8B FP16 embed_tokens (1,002.0 MiB) + lm_head (1,002.0 MiB) = 2,004.0 MiB are excluded from E47/E50 GPU residency (E42 demonstrates W4-g128 embed/lm_head at 532.31 MiB live alongside 1M 32L KV). Real-LLM evaluations span <= 8K context on Qwen2.5-1.5B-Instruct, Qwen2.5-3B-Instruct, Llama-3.2-3B-Instruct, and Llama-3.2-1B-Instruct; 512K and 1M residency benchmarks measure compiled CUDA execution over synthetic 32-layer KV tensors."
+}
